@@ -35,8 +35,8 @@ cp antislop-kit/presets/swiss-editorial-fintech/DESIGN.md ./DESIGN.md
 cp antislop-kit/presets/swiss-editorial-fintech/tokens.css ./src/tokens.css
 ```
 
-Want a **personalized bundle** with your brand's compiled `.woff2`/`.ttf`, SVG wordmark, favicon, OG card, and live AI-Slop audit?
-→ **[Open the Live Studio (https://buckrosen.github.io/antislop-kit/)](https://buckrosen.github.io/antislop-kit/)** *(Early-bird launch tier: **\$5** for the first 10 commercial kits, regular \$19)*.
+Want a **personalized bundle** with your brand's compiled `.woff2`/`.ttf` (12 global SIL OFL 1.1 masters: Latin, Cyrillic, Arabic, Hindi, Japanese, Korean), SVG wordmark, favicon, OG card, ISO A5 + US 5×7 print suites, and live AI-Slop audit?
+→ **[Open the Live Studio (https://buckrosen.github.io/antislop-kit/)](https://buckrosen.github.io/antislop-kit/)** *(Transparent Founding Escalator: **\$1** for Buyer #1, stepping up **+\$1** per real sale until \$19 regular)*.
 
 ---
 
