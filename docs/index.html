@@ -3,210 +3,414 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Anti-Slop Kit — Custom SIL OFL Display Fonts, DESIGN.md &amp; Visual Identity Compiler</title>
-<meta name="description" content="Kill the generic Inter AI-slop look in 10 seconds. Scan your URL's AI-Slop Score, tune real variable display fonts live, and export self-hosted WOFF2/TTF + DESIGN.md + Tailwind v3/v4 OKLCH tokens + SVG wordmark."/>
-<meta property="og:title" content="Anti-Slop Kit — Kill the Inter AI-Slop Look in 10 Seconds"/>
-<meta property="og:description" content="Custom-tuned SIL OFL 1.1 Display WOFF2/TTF + DESIGN.md + Tailwind v3/v4 OKLCH tokens + SVG Wordmark, Wedding Print Suites &amp; POD Kits."/>
+<title>Anti-Slop Kit — Kill the Generic Inter AI Look in 10 Seconds</title>
+<meta name="description" content="Drag the live Before/After curtain, roast your URL's AI-Slop Score (0–100), tune 12 global SIL OFL 1.1 variable fonts, and export a 17-file commercial ZIP (WOFF2/TTF + shadcn-theme.css + Tailwind v4 OKLCH + DESIGN.md + SVG wordmark & OG card)."/>
+<meta property="og:title" content="Anti-Slop Kit — Kill the Generic Inter AI Look in 10 Seconds"/>
+<meta property="og:description" content="Interactive Before/After design compiler: self-hosted WOFF2/TTF + shadcn-theme.css + Tailwind v3/v4 OKLCH + DESIGN.md + SVG wordmark & OG card."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,300..900;1,9..144,0..100,0..1,400..800&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Syne:wght@400..800&family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..700&family=Recursive:CASL,CRSV,MONO,slnt,wght@0..1,0..1,0..1,-15..0,300..900&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=Archivo:wdth,wght@62.5..125,400..900&family=Playfair+Display:ital,opsz,wght@0,5..1200,400..900;1,5..1200,400..800&family=Cairo:slnt,wght@-11..11,300..900&family=Noto+Sans+Devanagari:wdth,wght@62.5..100,400..900&family=Noto+Serif+JP:wght@300..900&family=Noto+Serif+KR:wght@300..900&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,300..900;1,9..144,0..100,0..1,400..800&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Syne:wght@400..800&family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..700&family=Recursive:CASL,CRSV,MONO,slnt,wght@0..1,0..1,0..1,-15..0,300..900&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=Archivo:wdth,wght@62.5..125,400..900&family=Playfair+Display:ital,opsz,wght@0,5..1200,400..900;1,5..1200,400..800&family=Cairo:slnt,wght@-11..11,300..900&family=Noto+Serif+JP:wght@300..900&family=Noto+Serif+KR:wght@300..900&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet"/>
 <style>
   :root {
-    --bg:#FAF8F5; --surface:#FFFFFF; --ink:#111111; --muted:#57534E;
-    --accent:#C2410C; --border:rgba(17,17,17,0.12); --radius:10px;
+    --paper:#F5F2EB; --surface:#FFFFFF; --ink:#11110F; --muted:#5E5A53;
+    --accent:#C84312; --accent-soft:#FFF3EC; --line:rgba(17,17,15,0.11); --line-strong:rgba(17,17,15,0.22);
   }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:'DM Sans',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  html, body { margin:0; padding:0; background:var(--paper); color:var(--ink); font-family:'DM Sans',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+
+  /* Architectural Top Bar */
   .topbar {
-    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
-    padding:14px 24px; border-bottom:1px solid var(--border); background:var(--surface);
-    position:sticky; top:0; z-index:20;
+    position:sticky; top:0; z-index:40; background:rgba(245,242,235,0.92); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
   }
-  .logo { font-family:'Fraunces',serif; font-weight:800; font-size:1.18rem; letter-spacing:-0.02em; text-decoration:none; color:var(--ink); }
-  .nav-tabs { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .topbar-inner {
+    max-width:1320px; margin:0 auto; padding:12px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  }
+  .brand-mark { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); }
+  .brand-dot {
+    width:26px; height:26px; border-radius:6px; background:var(--ink); color:var(--paper);
+    display:grid; place-items:center; font-family:'Fraunces',serif; font-weight:800; font-size:0.9rem; position:relative;
+  }
+  .brand-dot::after { content:""; position:absolute; top:4px; right:4px; width:5px; height:5px; border-radius:99px; background:var(--accent); }
+  .brand-name { font-family:'Fraunces',serif; font-weight:700; font-size:1.12rem; letter-spacing:-0.02em; }
+  .nav-group { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
   .nav-tab {
-    padding:6px 12px; border-radius:999px; font-size:0.84rem; cursor:pointer;
-    background:transparent; color:var(--muted); border:1px solid transparent; font-weight:600; font-family:inherit;
+    padding:6px 12px; border-radius:999px; border:1px solid transparent; background:transparent;
+    font:600 0.81rem inherit; color:var(--muted); cursor:pointer; transition:all 0.15s;
   }
-  .nav-tab.active { background:var(--ink); color:#fff; }
-  .nav-tab:hover:not(.active) { border-color:var(--border); color:var(--ink); }
-  .gh-link { font-size:0.82rem; color:var(--muted); text-decoration:none; padding:6px 10px; border:1px solid var(--border); border-radius:999px; }
-  .wrap { max-width:1200px; margin:0 auto; padding:26px 20px 64px; }
-  .badges { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
-  .pill { font-size:0.78rem; padding:4px 11px; border-radius:999px; font-weight:600; }
-  .pill-ofl { background:#EEF2FF; color:#1E3A8A; }
-  .pill-launch { background:#FEF3C7; color:#92400E; }
-  .pill-live { background:#ECFDF5; color:#065F46; }
-  h1 { font-family:'Fraunces',serif; font-size:clamp(2rem,4.3vw,3.35rem); line-height:1.04; letter-spacing:-0.03em; margin:0 0 10px; }
-  .sub { font-size:1.05rem; color:var(--muted); max-width:780px; margin:0 0 22px; }
-  .grid { display:grid; grid-template-columns:430px 1fr; gap:22px; align-items:start; }
-  @media (max-width:940px) { .grid { grid-template-columns:1fr; } }
-  .panel { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px; box-shadow:0 2px 16px rgba(0,0,0,0.03); }
-  label.lbl { display:block; font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin:12px 0 6px; }
-  input[type="text"] { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font:inherit; }
-  .row { display:flex; gap:8px; margin-bottom:10px; }
-  .presets { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 12px; }
-  .preset-btn { padding:6px 10px; border-radius:7px; border:1px solid var(--border); background:var(--bg); font:inherit; font-size:0.79rem; cursor:pointer; font-weight:600; }
-  .preset-btn.active { background:var(--ink); color:#fff; border-color:var(--ink); }
-  .sliders { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin:10px 0 12px; padding:10px; background:var(--bg); border-radius:8px; font-size:0.75rem; }
-  .sliders input[type="range"] { width:100%; accent-color:var(--accent); }
-  .tier-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
-  .tier-card { border:2px solid var(--border); border-radius:8px; padding:10px; cursor:pointer; text-align:left; background:#fff; font:inherit; }
-  .tier-card.selected { border-color:var(--accent); background:#FFF7ED; }
-  .tier-price { font-family:'Fraunces',serif; font-size:1.4rem; font-weight:800; }
-  .tier-desc { font-size:0.75rem; color:var(--muted); }
-  .btn-primary { width:100%; padding:13px 16px; border:none; border-radius:8px; background:var(--accent); color:#fff; font:inherit; font-weight:700; font-size:0.98rem; cursor:pointer; margin-top:12px; }
-  .btn-primary:hover { filter:brightness(1.06); }
-  .btn-secondary { padding:10px 13px; border:1px solid var(--ink); border-radius:8px; background:var(--ink); color:#fff; font:inherit; font-weight:600; cursor:pointer; white-space:nowrap; }
-  .btn-ghost { width:100%; padding:9px 12px; border:1px solid var(--border); border-radius:8px; background:transparent; color:var(--ink); font:inherit; font-weight:600; font-size:0.84rem; cursor:pointer; margin-top:8px; }
-  .mock-tabs { display:flex; gap:6px; margin-bottom:14px; flex-wrap:wrap; }
-  .mock-tab { padding:7px 12px; border-radius:7px; border:1px solid var(--border); background:var(--bg); font:inherit; font-size:0.82rem; font-weight:600; cursor:pointer; }
-  .mock-tab.active { background:var(--ink); color:#fff; }
-  .preview-stage { border-radius:10px; border:1px solid var(--border); overflow:hidden; min-height:430px; transition:background 0.2s,color 0.2s; }
-  .stage-inner { padding:32px 28px; }
-  .editable-hero { outline:none; border-bottom:1px dashed rgba(128,128,128,0.38); display:inline-block; }
-  .slop-banner { margin:12px 0 0; padding:14px 16px; border-radius:9px; background:#111114; color:#FAFAFA; font-size:0.86rem; border:1px solid rgba(255,255,255,0.1); }
-  .roast-hero {
-    background:linear-gradient(135deg,#111114 0%,#1F1B18 100%); color:#FAF8F5;
-    border-radius:12px; padding:18px 20px; margin:0 0 20px; border:1px solid rgba(17,17,17,0.18);
-    box-shadow:0 8px 28px rgba(17,17,17,0.08);
+  .nav-tab:hover { color:var(--ink); border-color:var(--line); }
+  .nav-tab.active { background:var(--ink); color:var(--paper); }
+  .top-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .lang-sel {
+    padding:5px 9px; border-radius:999px; border:1px solid var(--line); background:var(--surface);
+    font:600 0.76rem 'IBM Plex Mono',monospace; cursor:pointer; color:var(--ink);
   }
-  .roast-hero-top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
-  .roast-hero-title { font-family:'Fraunces',serif; font-size:1.15rem; font-weight:700; }
-  .roast-chips { display:flex; gap:6px; flex-wrap:wrap; align-items:center; font-size:0.75rem; color:#D6D3D1; }
-  .roast-chip {
-    padding:3px 9px; border-radius:999px; border:1px solid rgba(255,255,255,0.22);
-    background:rgba(255,255,255,0.08); color:#FAF8F5; cursor:pointer; font:600 0.74rem inherit;
+  .gh-btn {
+    padding:6px 11px; border-radius:999px; border:1px solid var(--line-strong); text-decoration:none;
+    color:var(--ink); font:600 0.78rem inherit; background:var(--surface);
   }
-  .roast-chip:hover { background:#C2410C; border-color:#C2410C; }
-  .roast-form { display:flex; gap:8px; flex-wrap:wrap; }
-  .roast-form input {
-    flex:1; min-width:220px; padding:11px 14px; border-radius:8px;
-    border:1px solid rgba(255,255,255,0.2); background:#FFFFFF; color:#111111; font:500 0.94rem inherit;
+  .gh-btn:hover { background:var(--ink); color:var(--paper); }
+
+  /* Ticker Strip */
+  .ticker {
+    background:#141311; color:#EAE5DC; font-family:'IBM Plex Mono',monospace; font-size:0.74rem;
+    padding:8px 24px; border-bottom:1px solid rgba(255,255,255,0.08);
   }
-  .roast-btn {
-    padding:11px 18px; border:none; border-radius:8px; background:#EA580C; color:#FFFFFF;
-    font:700 0.92rem inherit; cursor:pointer; white-space:nowrap;
+  .ticker-inner {
+    max-width:1320px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
   }
-  .roast-btn:hover { filter:brightness(1.08); }
-  .score-meter { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
-  .score-num { font-family:'Fraunces',serif; font-size:1.75rem; font-weight:800; line-height:1; }
-  .score-bar-track { flex:1; min-width:140px; height:8px; border-radius:999px; background:rgba(255,255,255,0.14); overflow:hidden; }
-  .score-bar-fill { height:100%; border-radius:999px; transition:width 0.35s ease; }
-  .roast-share-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
-  .roast-mini-btn {
-    padding:5px 10px; border-radius:6px; border:1px solid rgba(255,255,255,0.24);
-    background:rgba(255,255,255,0.08); color:#FAF8F5; font:600 0.75rem inherit; cursor:pointer;
+  .live-dot { display:inline-block; width:7px; height:7px; border-radius:99px; background:#22C55E; margin-right:6px; box-shadow:0 0 8px #22C55E; }
+
+  /* Editorial Hero */
+  .wrap { max-width:1320px; margin:0 auto; padding:34px 24px 72px; }
+  .hero-grid { display:grid; grid-template-columns:1.25fr 0.95fr; gap:28px; align-items:end; margin-bottom:26px; }
+  @media (max-width:960px) { .hero-grid { grid-template-columns:1fr; align-items:start; } }
+  .kicker {
+    font-family:'IBM Plex Mono',monospace; font-size:0.74rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--accent); font-weight:600; margin-bottom:10px;
   }
-  .roast-mini-btn:hover { background:rgba(255,255,255,0.18); }
+  h1 {
+    font-family:'Fraunces',serif; font-variation-settings:"opsz" 120, "SOFT" 40, "WONK" 1;
+    font-size:clamp(2.35rem,4.9vw,4.1rem); line-height:0.98; letter-spacing:-0.035em; font-weight:700; margin:0;
+  }
+  .hero-sub { font-size:1.02rem; color:var(--muted); margin:12px 0 0; max-width:620px; line-height:1.55; }
+
+  /* Compact Architectural URL Roaster Dock */
+  .roast-dock {
+    background:#141311; color:#F5F2EB; border-radius:12px; padding:16px 18px;
+    border:1px solid rgba(255,255,255,0.1); box-shadow:0 14px 36px rgba(17,17,15,0.12);
+  }
+  .roast-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .roast-lbl { font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; color:#FDBA74; font-weight:600; }
+  .roast-chips { display:flex; gap:5px; flex-wrap:wrap; }
+  .chip {
+    padding:3px 8px; border-radius:999px; border:1px solid rgba(255,255,255,0.18); background:rgba(255,255,255,0.06);
+    color:#EAE5DC; font:500 0.72rem 'IBM Plex Mono',monospace; cursor:pointer;
+  }
+  .chip:hover { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .roast-row { display:flex; gap:8px; }
+  .roast-row input {
+    flex:1; min-width:0; padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.16);
+    background:#FFFFFF; color:#11110F; font:500 0.88rem inherit;
+  }
+  .roast-go {
+    padding:10px 16px; border:none; border-radius:8px; background:var(--accent); color:#fff;
+    font:700 0.86rem inherit; cursor:pointer; white-space:nowrap;
+  }
+  .roast-go:hover { filter:brightness(1.1); }
+  .roast-out {
+    margin-top:12px; padding:12px 14px; border-radius:8px; background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1); font-size:0.82rem; line-height:1.5;
+  }
   .hidden { display:none !important; }
-  .swatch-row { display:flex; gap:8px; margin-top:14px; }
-  .swatch { width:26px; height:26px; border-radius:6px; border:1px solid rgba(0,0,0,0.2); }
-  .meta-line { font-family:'IBM Plex Mono',monospace; font-size:0.75rem; opacity:0.78; margin-top:12px; }
-  .poll-bar { margin-top:16px; padding:11px 13px; border-radius:8px; border:1px dashed var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.8rem; }
-  .poll-btn { padding:4px 9px; border-radius:999px; border:1px solid var(--border); background:#fff; cursor:pointer; font-size:0.76rem; font-family:inherit; }
+  .score-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
+  .score-big { font-family:'Fraunces',serif; font-size:1.7rem; font-weight:800; line-height:1; }
+  .bar-bg { flex:1; min-width:100px; height:7px; border-radius:99px; background:rgba(255,255,255,0.14); overflow:hidden; }
+  .bar-fg { height:100%; border-radius:99px; transition:width 0.35s ease; }
+  .mini-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:9px; }
+  .mini-btn {
+    padding:4px 9px; border-radius:6px; border:1px solid rgba(255,255,255,0.22); background:transparent;
+    color:#F5F2EB; font:600 0.72rem 'IBM Plex Mono',monospace; cursor:pointer;
+  }
+  .mini-btn:hover { background:rgba(255,255,255,0.14); }
+
+  /* Main Studio Workbench */
+  .workbench { display:grid; grid-template-columns:390px 1fr; gap:22px; align-items:start; }
+  @media (max-width:1020px) { .workbench { grid-template-columns:1fr; } }
+
+  /* Left Control Rail */
+  .rail {
+    background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px;
+    box-shadow:0 6px 28px rgba(17,17,15,0.04);
+  }
+  .fld-lbl {
+    display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:0.7rem;
+    text-transform:uppercase; letter-spacing:0.07em; color:var(--muted); font-weight:600; margin:14px 0 6px;
+  }
+  .fld-lbl:first-child { margin-top:0; }
+  .txt-in {
+    width:100%; padding:10px 12px; border:1px solid var(--line-strong); border-radius:8px;
+    background:#FCFBF8; color:var(--ink); font:600 0.94rem inherit;
+  }
+  .txt-in:focus { outline:2px solid var(--accent); border-color:transparent; }
+
+  /* Tactile Font Specimen Preset Cards */
+  .preset-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px; margin:6px 0 12px; }
+  .p-card {
+    padding:9px 10px; border-radius:9px; border:1px solid var(--line); background:#FAF8F4;
+    text-align:left; cursor:pointer; transition:all 0.14s; display:flex; flex-direction:column; gap:4px;
+  }
+  .p-card:hover { border-color:var(--ink); transform:translateY(-1px); }
+  .p-card.active { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .p-top { display:flex; align-items:center; justify-content:space-between; gap:6px; width:100%; }
+  .p-dots { display:flex; gap:3px; }
+  .p-dot { width:9px; height:9px; border-radius:99px; border:1px solid rgba(128,128,128,0.35); }
+  .p-title { font-size:0.86rem; font-weight:700; line-height:1.15; }
+  .p-font { font-family:'IBM Plex Mono',monospace; font-size:0.66rem; opacity:0.68; }
+
+  /* Precision Sliders */
+  .sliders {
+    display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; padding:11px 12px;
+    background:#F7F4ED; border:1px solid var(--line); border-radius:9px; margin:8px 0 14px;
+  }
+  .sl-lbl { font-family:'IBM Plex Mono',monospace; font-size:0.68rem; color:var(--muted); margin-bottom:4px; display:flex; justify-content:space-between; }
+  .sl-lbl strong { color:var(--ink); }
+  input[type="range"] { width:100%; accent-color:var(--accent); cursor:pointer; }
+
+  /* Transparent Pricing Cards */
+  .tiers { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0 12px; }
+  .tier {
+    border:1.5px solid var(--line-strong); border-radius:10px; padding:11px 12px; background:#fff;
+    cursor:pointer; text-align:left; font:inherit; transition:all 0.15s;
+  }
+  .tier.selected { border-color:var(--accent); background:var(--accent-soft); }
+  .tier-top { display:flex; align-items:baseline; justify-content:space-between; gap:4px; }
+  .tier-p { font-family:'Fraunces',serif; font-size:1.55rem; font-weight:800; line-height:1; }
+  .tier-reg { font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:var(--muted); text-decoration:line-through; }
+  .tier-sub { font-size:0.73rem; color:var(--muted); margin-top:4px; line-height:1.35; }
+  .tier-sub strong { color:var(--ink); display:block; }
+
+  .cta-main {
+    width:100%; padding:14px 16px; border:none; border-radius:9px; background:var(--accent); color:#fff;
+    font:700 0.98rem inherit; cursor:pointer; letter-spacing:-0.01em;
+    box-shadow:0 8px 20px rgba(200,67,18,0.25); transition:transform 0.12s, filter 0.12s;
+  }
+  .cta-main:hover { filter:brightness(1.06); transform:translateY(-1px); }
+  .cta-sec {
+    width:100%; padding:10px 14px; border:1px solid var(--line-strong); border-radius:9px;
+    background:transparent; color:var(--ink); font:600 0.84rem inherit; cursor:pointer; margin-top:8px;
+  }
+  .cta-sec:hover { background:#F5F2EB; }
+  .manifest {
+    margin-top:12px; padding:11px 12px; border-radius:9px; background:#FAF8F4; border:1px solid var(--line);
+    font-size:0.75rem; color:var(--muted); line-height:1.55;
+  }
+  .manifest strong { color:var(--ink); }
+  .manifest code { font-family:'IBM Plex Mono',monospace; font-size:0.71rem; color:var(--ink); background:rgba(17,17,15,0.06); padding:1px 4px; border-radius:4px; }
+  .trust-note { font-size:0.72rem; color:var(--muted); text-align:center; margin-top:8px; }
+  .action-note { font-family:'IBM Plex Mono',monospace; font-size:0.73rem; color:var(--accent); margin-top:8px; min-height:16px; }
+
+  /* Right Stage Shell */
+  .stage-shell {
+    background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px;
+    box-shadow:0 12px 42px rgba(17,17,15,0.06);
+  }
+  .stage-bar {
+    display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    padding-bottom:12px; margin-bottom:14px; border-bottom:1px solid var(--line);
+  }
+  .view-tabs { display:flex; gap:5px; flex-wrap:wrap; }
+  .vtab {
+    padding:6px 12px; border-radius:8px; border:1px solid var(--line); background:#FAF8F4;
+    font:600 0.79rem inherit; color:var(--muted); cursor:pointer;
+  }
+  .vtab.active { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .stage-meta { font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--muted); }
+
+  /* DRAGGABLE SPLIT-SCREEN BEFORE / AFTER STAGE */
+  .browser-chrome {
+    border:1px solid var(--line-strong); border-radius:12px; overflow:hidden; background:#111;
+    box-shadow:0 16px 40px rgba(17,17,15,0.10);
+  }
+  .chrome-top {
+    height:34px; background:#ECEAE4; border-bottom:1px solid rgba(0,0,0,0.1);
+    display:flex; align-items:center; justify-content:space-between; padding:0 12px; gap:10px;
+  }
+  .dots { display:flex; gap:6px; }
+  .dots i { display:block; width:10px; height:10px; border-radius:99px; background:#D4D0C8; }
+  .dots i:nth-child(1){background:#EF4444;} .dots i:nth-child(2){background:#F59E0B;} .dots i:nth-child(3){background:#22C55E;}
+  .url-bar {
+    flex:1; max-width:340px; text-align:center; background:#fff; border:1px solid rgba(0,0,0,0.09);
+    border-radius:6px; padding:3px 10px; font-family:'IBM Plex Mono',monospace; font-size:0.71rem; color:#555;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .split-wrap {
+    position:relative; width:100%; min-height:500px; overflow:hidden; user-select:none; touch-action:pan-y; cursor:ew-resize;
+  }
+  .split-layer { position:absolute; inset:0; width:100%; height:100%; overflow:hidden; }
+  .split-after { z-index:2; }
+  .split-before { z-index:1; }
+  .split-handle {
+    position:absolute; top:0; bottom:0; width:2px; background:#FFFFFF; z-index:10;
+    box-shadow:0 0 0 1px rgba(0,0,0,0.35), 0 0 20px rgba(0,0,0,0.4); pointer-events:none;
+  }
+  .split-knob {
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    padding:6px 11px; border-radius:999px; background:#11110F; color:#FAF8F5;
+    border:1.5px solid rgba(255,255,255,0.85); font-family:'IBM Plex Mono',monospace;
+    font-size:0.68rem; font-weight:600; white-space:nowrap; box-shadow:0 8px 22px rgba(0,0,0,0.35);
+  }
+  .corner-tag {
+    position:absolute; top:12px; z-index:8; padding:4px 9px; border-radius:6px;
+    font-family:'IBM Plex Mono',monospace; font-size:0.68rem; font-weight:600; letter-spacing:0.04em;
+    pointer-events:none;
+  }
+  .tag-left { left:12px; background:rgba(79,70,229,0.92); color:#fff; }
+  .tag-right { right:12px; background:rgba(17,17,15,0.86); color:#F5F2EB; border:1px solid rgba(255,255,255,0.16); }
+
+  /* Realistic App Mockup Internals */
+  .app-shell { padding:46px 28px 26px; height:100%; display:flex; flex-direction:column; justify-content:space-between; }
+  .app-nav { display:flex; align-items:center; justify-content:space-between; padding-bottom:16px; border-bottom:1px solid rgba(128,128,128,0.18); margin-bottom:22px; }
+  .app-brand { display:flex; align-items:center; gap:9px; font-weight:800; font-size:1.02rem; }
+  .app-links { display:flex; gap:14px; font-size:0.78rem; opacity:0.72; }
+  .app-hero-h { margin:0 0 10px; font-size:clamp(1.75rem,3.1vw,2.65rem); line-height:1.04; }
+  .app-hero-p { margin:0 0 18px; font-size:0.9rem; max-width:490px; line-height:1.5; }
+  .app-btns { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px; }
+  .app-btn { padding:9px 16px; font-size:0.82rem; font-weight:700; display:inline-block; }
+  .bento { display:grid; grid-template-columns:1.1fr 1fr 1fr; gap:10px; }
+  @media (max-width:640px) { .bento { grid-template-columns:1fr; } .app-links { display:none; } }
+  .b-card { padding:13px 14px; border:1px solid rgba(128,128,128,0.18); }
+  .b-k { font-family:'IBM Plex Mono',monospace; font-size:0.65rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.68; margin-bottom:5px; }
+  .b-v { font-size:1.35rem; font-weight:800; line-height:1.1; }
+  .b-s { font-size:0.7rem; opacity:0.72; margin-top:3px; }
+
+  /* Secondary Stage Views */
+  .code-panel { background:#0D1117; color:#E6EDF3; padding:18px; border-radius:10px; font-family:'IBM Plex Mono',monospace; font-size:0.76rem; line-height:1.58; overflow-x:auto; white-space:pre-wrap; margin:0; }
+  .og-preview { aspect-ratio:1200/630; border-radius:10px; padding:28px; display:flex; flex-direction:column; justify-content:space-between; border:1px solid rgba(128,128,128,0.22); }
+  .sw-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+  .sw-chip { display:flex; align-items:center; gap:6px; padding:5px 9px; border-radius:7px; border:1px solid var(--line); background:#FAF8F4; font-family:'IBM Plex Mono',monospace; font-size:0.71rem; }
+  .sw-box { width:14px; height:14px; border-radius:4px; border:1px solid rgba(0,0,0,0.2); }
+
+  /* Feedback + Footer */
+  .poll-strip {
+    margin-top:14px; padding:10px 13px; border-radius:9px; border:1px dashed var(--line-strong);
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.78rem; color:var(--muted);
+  }
+  .poll-btn { padding:4px 9px; border-radius:999px; border:1px solid var(--line-strong); background:#fff; cursor:pointer; font:600 0.74rem inherit; color:var(--ink); }
   .poll-btn:hover { background:var(--ink); color:#fff; }
-  pre.code-box { background:#0F172A; color:#E2E8F0; padding:14px; border-radius:8px; font-family:'IBM Plex Mono',monospace; font-size:0.77rem; overflow-x:auto; white-space:pre-wrap; }
-  .footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:0.8rem; color:var(--muted); }
+  .footer {
+    margin-top:44px; padding-top:20px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:0.78rem; color:var(--muted);
+  }
   .footer a { color:var(--muted); text-decoration:none; margin-right:14px; }
   .footer a:hover { color:var(--ink); text-decoration:underline; }
 </style>
 </head>
 <body>
+
 <header class="topbar">
-  <a href="./" class="logo">Anti-Slop Kit</a>
-  <div class="nav-tabs" id="angleTabs">
-    <button type="button" class="nav-tab active" data-angle="vibe">Vibe-Coder / SaaS</button>
-    <button type="button" class="nav-tab" data-angle="brand">Startup Wordmark</button>
-    <button type="button" class="nav-tab" data-angle="wedding">Wedding Suite</button>
-    <button type="button" class="nav-tab" data-angle="creator">POD &amp; Creator</button>
-    <select id="langSelect" aria-label="Language" style="padding:5px 8px;border-radius:999px;border:1px solid var(--border);background:var(--bg);font:600 0.78rem inherit;cursor:pointer;">
-      <option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option>
-      <option value="de">DE</option><option value="pt">PT</option><option value="ja">JA</option>
-      <option value="ko">KO</option><option value="zh">ZH</option>
-    </select>
-    <a class="gh-link" href="https://github.com/buckrosen/antislop-kit" target="_blank">GitHub (8 Free Presets) ↗</a>
+  <div class="topbar-inner">
+    <a href="./" class="brand-mark">
+      <span class="brand-dot">A</span>
+      <span class="brand-name">Anti-Slop Kit</span>
+    </a>
+    <nav class="nav-group" id="angleTabs">
+      <button type="button" class="nav-tab active" data-angle="vibe">SaaS &amp; Vibe-Code</button>
+      <button type="button" class="nav-tab" data-angle="brand">Startup Wordmark</button>
+      <button type="button" class="nav-tab" data-angle="wedding">Wedding Suite</button>
+      <button type="button" class="nav-tab" data-angle="creator">POD &amp; Creator</button>
+    </nav>
+    <div class="top-right">
+      <select id="langSelect" class="lang-sel" aria-label="Language">
+        <option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option>
+        <option value="de">DE</option><option value="pt">PT</option><option value="ja">JA</option>
+        <option value="ko">KO</option><option value="zh">ZH</option>
+      </select>
+      <a class="gh-btn" href="https://github.com/buckrosen/antislop-kit" target="_blank">MIT Repo + MCP ↗</a>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="badges">
-    <span class="pill pill-ofl">12 Global SIL OFL 1.1 Masters (Latin · Cyrillic · Arabic · JP · KR · HI)</span>
-    <span class="pill pill-launch" id="launchPill">Founding Buyer #1: $1 (rises +$1 each real sale until $19)</span>
-    <span class="pill pill-live" id="enginePill">Connecting live compiler...</span>
+<div class="ticker">
+  <div class="ticker-inner">
+    <div id="launchPill">Founding Buyer #1: $1 USD · Rises +$1 each real sale until $19 regular</div>
+    <div><span class="live-dot"></span><span id="enginePill">Connecting live SIL OFL 1.1 compiler...</span> · Official MCP: <code>io.github.buckrosen/antislop-kit</code></div>
   </div>
+</div>
 
-  <h1 id="heroTitle">Kill the Inter AI-Slop Look in 10 Seconds</h1>
-  <p class="sub" id="heroSub">Tune a real SIL OFL 1.1 variable display font live, scan your URL's AI-Slop Score, and export a self-hosted ZIP with compiled WOFF2/TTF + DESIGN.md + dual Tailwind v3/v4 OKLCH tokens + bespoke SVG wordmark.</p>
+<main class="wrap">
+  <section class="hero-grid">
+    <div>
+      <div class="kicker">Anti-Slop Design System Compiler · 12 Global SIL OFL 1.1 Masters</div>
+      <h1 id="heroTitle">Kill the Generic Inter AI Look in 10 Seconds.</h1>
+      <p class="hero-sub" id="heroSub">Drag the curtain below to compare stock AI-generated Inter/indigo slop against your live compiled typography &amp; OKLCH identity. Export a 17-file commercial ZIP ready for Cursor, Claude Code, Next.js &amp; shadcn/ui.</p>
+    </div>
 
-  <section class="roast-hero" id="scanRow">
-    <div class="roast-hero-top">
-      <div class="roast-hero-title">Free Instant AI-Slop URL Roaster (0–100)</div>
-      <div class="roast-chips">
-        <span>Try live:</span>
-        <button type="button" class="roast-chip" data-sample="vercel.com">vercel.com</button>
-        <button type="button" class="roast-chip" data-sample="linear.app">linear.app</button>
-        <button type="button" class="roast-chip" data-sample="stripe.com">stripe.com</button>
+    <div class="roast-dock" id="scanRow">
+      <div class="roast-head">
+        <span class="roast-lbl">Live AI-Slop URL Roaster (0–100)</span>
+        <div class="roast-chips">
+          <button type="button" class="chip" data-sample="vercel.com">vercel.com</button>
+          <button type="button" class="chip" data-sample="linear.app">linear.app</button>
+          <button type="button" class="chip" data-sample="stripe.com">stripe.com</button>
+        </div>
       </div>
+      <div class="roast-row">
+        <input id="scanUrl" type="text" placeholder="Paste your live site URL (e.g. yourapp.com)..."/>
+        <button id="scanBtn" type="button" class="roast-go">Roast URL →</button>
+      </div>
+      <div id="slopBanner" class="roast-out hidden"></div>
     </div>
-    <div class="roast-form">
-      <input id="scanUrl" type="text" placeholder="Paste YOUR website URL (e.g. yourapp.com) — see your AI-Slop Score + instant redesign..."/>
-      <button id="scanBtn" type="button" class="roast-btn">Roast My Site →</button>
-    </div>
-    <div id="slopBanner" class="slop-banner hidden"></div>
   </section>
 
-  <div class="grid">
-    <section class="panel">
-      <label class="lbl" id="brandLbl" for="brandName">Brand / App Name</label>
-      <input id="brandName" type="text" value="VerveOps" maxlength="48"/>
+  <section class="workbench">
+    <!-- Left Studio Controls -->
+    <aside class="rail">
+      <div class="fld-lbl"><span id="brandLbl">Brand / App Name</span><span>Live Preview</span></div>
+      <input id="brandName" class="txt-in" type="text" value="VerveOps" maxlength="48"/>
 
-      <label class="lbl" for="vibeInput">Style / Aesthetic Prompt</label>
-      <input id="vibeInput" type="text" value="Swiss Editorial Fintech" maxlength="140"/>
-
-      <div class="presets" id="presetList"></div>
+      <div class="fld-lbl"><span>Aesthetic Direction</span><span>Real Variable Fonts</span></div>
+      <input id="vibeInput" type="hidden" value="Swiss Editorial Fintech"/>
+      <div class="preset-grid" id="presetList"></div>
 
       <div class="sliders">
-        <div><div>Weight: <strong id="wVal">750</strong></div><input id="wRange" type="range" min="350" max="900" step="10" value="750"/></div>
-        <div><div>Tracking: <strong id="tVal">-0.03em</strong></div><input id="tRange" type="range" min="-50" max="50" step="5" value="-30"/></div>
-        <div><div>Radius: <strong id="rVal">6px</strong></div><input id="rRange" type="range" min="0" max="24" step="2" value="6"/></div>
-      </div>
-
-      <div class="tier-row">
-        <button type="button" class="tier-card selected" data-tier="single">
-          <div class="tier-price" id="singlePrice">$1</div>
-          <div class="tier-desc"><strong>Complete Kit ZIP</strong><br/>Self-hosted + Commercial</div>
-        </button>
-        <button type="button" class="tier-card" data-tier="agency_5">
-          <div class="tier-price" id="agencyPrice">$19</div>
-          <div class="tier-desc"><strong>5-Kit Pro / API Key</strong><br/>Multi-project + Agent API</div>
-        </button>
-      </div>
-
-      <button id="checkoutBtn" type="button" class="btn-primary">Unlock Complete Commercial ZIP — $1 (Reg. $19)</button>
-      <div style="font-size:0.75rem;color:var(--ink);margin-top:8px;padding:8px 10px;border-radius:7px;background:var(--bg);border:1px solid var(--border);line-height:1.45;">
-        <strong>Inside your instant ZIP (14 files):</strong><br/>
-        ✓ Compiled <code>display.woff2</code> + <code>.ttf</code> + <code>OFL.txt</code><br/>
-        ✓ 9-Section <code>DESIGN.md</code> + Tailwind v3/v4 OKLCH + Cursor <code>.mdc</code><br/>
-        ✓ Bespoke <code>wordmark.svg</code>, <code>favicon.svg</code> &amp; <code>1200×630</code> OG card
-      </div>
-      <div style="font-size:0.74rem;color:var(--muted);margin-top:6px;text-align:center;" id="payTrustNote">Instant ZIP download · Global Stripe Checkout (Cards, Apple Pay, Google Pay, Local Currency)</div>
-      <button id="secondaryBtn" type="button" class="btn-ghost">Copy 1-Line Live 24h Trial Script</button>
-      <div id="actionNote" class="meta-line"></div>
-    </section>
-
-    <section class="panel">
-      <div class="mock-tabs" id="mockTabs">
-        <button type="button" class="mock-tab active" data-mockup="after">After: Bespoke UI</button>
-        <button type="button" class="mock-tab" data-mockup="before">Before: Generic Inter</button>
-        <button type="button" class="mock-tab" data-mockup="wordmark">SVG Wordmark &amp; OG</button>
-        <button type="button" class="mock-tab" data-mockup="code">DESIGN.md + Files</button>
-      </div>
-      <div id="previewStage" class="preview-stage"></div>
-
-      <div class="poll-bar" id="exitPollBar">
-        <span><strong>1-tap feedback</strong> (trains this studio automatically):</span>
         <div>
+          <div class="sl-lbl"><span>Weight</span><strong id="wVal">750</strong></div>
+          <input id="wRange" type="range" min="350" max="900" step="10" value="750"/>
+        </div>
+        <div>
+          <div class="sl-lbl"><span>Track</span><strong id="tVal">-0.03em</strong></div>
+          <input id="tRange" type="range" min="-50" max="50" step="5" value="-30"/>
+        </div>
+        <div>
+          <div class="sl-lbl"><span>Radius</span><strong id="rVal">6px</strong></div>
+          <input id="rRange" type="range" min="0" max="24" step="2" value="6"/>
+        </div>
+      </div>
+
+      <div class="tiers">
+        <button type="button" class="tier selected" data-tier="single">
+          <div class="tier-top"><span class="tier-p" id="singlePrice">$1</span><span class="tier-reg">$19</span></div>
+          <div class="tier-sub"><strong>17-File Brand ZIP</strong>Self-hosted + Commercial</div>
+        </button>
+        <button type="button" class="tier" data-tier="agency_5">
+          <div class="tier-top"><span class="tier-p" id="agencyPrice">$19</span><span class="tier-reg">$59</span></div>
+          <div class="tier-sub"><strong>5-Kit Pro + API</strong>Multi-app + Agent Key</div>
+        </button>
+      </div>
+
+      <button id="checkoutBtn" type="button" class="cta-main">Unlock 17-File Commercial ZIP — $1 (Reg. $19)</button>
+      <button id="secondaryBtn" type="button" class="cta-sec">Copy 1-Line Live 24h Trial Script</button>
+
+      <div class="manifest">
+        <strong>Instant ZIP includes 17 production files:</strong><br/>
+        ✓ Compiled <code>display.woff2</code> + <code>display.ttf</code> + <code>OFL.txt</code><br/>
+        ✓ Drop-in <code>shadcn-theme.css</code> + <code>next-font-setup.tsx</code><br/>
+        ✓ <code>DESIGN.md</code> + Tailwind v3/v4 OKLCH + Cursor <code>.mdc</code><br/>
+        ✓ <code>wordmark.svg</code>, <code>favicon.svg</code>, <code>og-card.svg</code> &amp; <code>brand-sheet.html</code>
+      </div>
+      <div class="trust-note" id="payTrustNote">Instant ZIP download · Stripe Global Checkout (Apple Pay, Google Pay, Cards, Local Currencies)</div>
+      <div id="actionNote" class="action-note"></div>
+    </aside>
+
+    <!-- Right Interactive Stage -->
+    <section class="stage-shell">
+      <div class="stage-bar">
+        <div class="view-tabs" id="mockTabs">
+          <button type="button" class="vtab active" data-mockup="split">↔ Split Before / After</button>
+          <button type="button" class="vtab" data-mockup="wordmark">Wordmark · Favicon · OG</button>
+          <button type="button" class="vtab" data-mockup="shadcn">shadcn/ui + Tailwind v4</button>
+          <button type="button" class="vtab" data-mockup="code">DESIGN.md + 17 Files</button>
+        </div>
+        <div class="stage-meta" id="stageMeta">Bricolage Grotesque · OKLCH</div>
+      </div>
+
+      <div id="previewStage"></div>
+
+      <div class="poll-strip" id="exitPollBar">
+        <span><strong>1-tap studio signal</strong> (feeds autonomous evolution):</span>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
           <button type="button" class="poll-btn" data-poll="too_expensive">Price</button>
           <button type="button" class="poll-btn" data-poll="style_mismatch">More styles</button>
           <button type="button" class="poll-btn" data-poll="licensing_question">Licensing</button>
@@ -215,65 +419,59 @@
         </div>
       </div>
     </section>
-  </div>
+  </section>
 
   <footer class="footer">
     <div>
       <a href="https://github.com/buckrosen/antislop-kit/blob/main/LICENSE" target="_blank">MIT + SIL OFL 1.1 Provenance</a>
-      <a href="./llms.txt">llms.txt (AI Agent Spec)</a>
+      <a href="./llms.txt">llms.txt (Agent Spec)</a>
+      <a href="https://buckrosen.github.io/wordmark-studio/">Wordmark Studio</a>
+      <a href="https://buckrosen.github.io/wedding-gazette-studio/">Wedding Gazette Studio</a>
       <a href="./tools/cursor-design-md-generator.html">DESIGN.md Generator</a>
-      <a href="./tools/inter-alternative-fintech.html">Inter Alternatives</a>
-      <a href="./tools/free-animated-wedding-save-the-date.html">Wedding Suites</a>
     </div>
-    <div>Self-hosted ZIP · Zero lock-in · 100% refund on any build defect</div>
+    <div>Self-hosted ZIP · Zero subscription · 100% refund on any build defect</div>
   </footer>
 </main>
 
 <script>
-const PRESETS = {"obsidian terminal saas": {"master": "recursive", "axes": {"wght": 760, "CASL": 0.15, "MONO": 0.85, "slnt": -4}, "body_font": "Instrument Sans", "mono_font": "IBM Plex Mono", "bg_hex": "#0B0E11", "surface_hex": "#131920", "fg_hex": "#F1F5F9", "accent_hex": "#10B981", "muted_hex": "#94A3B8", "border_radius_px": 4, "letter_spacing_em": -0.03, "tagline": "Engineered signal. Zero generic defaults.", "master_info": {"display_label": "Recursive (Variable Linear/Casual Mono-Sans)", "google_family": "Recursive:CASL,CRSV,MONO,slnt,wght@0..1,0..1,0..1,-15..0,300..900", "css_name": "Recursive", "filename": "Recursive.ttf", "category": "monospace", "axes": {"wght": [300, 900], "CASL": [0, 1], "MONO": [0, 1], "slnt": [-15, 0]}, "copyright": "Copyright 2019 The Recursive Project Authors (Arrow Type)", "default_body": "Instrument Sans", "default_mono": "Recursive"}}, "swiss editorial fintech": {"master": "bricolage", "axes": {"wght": 750, "wdth": 92, "opsz": 72}, "body_font": "DM Sans", "mono_font": "IBM Plex Mono", "bg_hex": "#FAF8F5", "surface_hex": "#FFFFFF", "fg_hex": "#111827", "accent_hex": "#C2410C", "muted_hex": "#57534E", "border_radius_px": 6, "letter_spacing_em": -0.035, "tagline": "Precision capital infrastructure built with restraint.", "master_info": {"display_label": "Bricolage Grotesque (Expressive Neo-Grotesk)", "google_family": "Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800", "css_name": "Bricolage Grotesque", "filename": "BricolageGrotesque.ttf", "category": "sans-serif", "axes": {"wght": [300, 800], "wdth": [75, 100], "opsz": [12, 96]}, "copyright": "Copyright 2023 The Bricolage Grotesque Project Authors (Mathieu Triay)", "default_body": "DM Sans", "default_mono": "IBM Plex Mono"}}, "warm craft studio": {"master": "fraunces", "axes": {"wght": 700, "opsz": 96, "SOFT": 80, "WONK": 1}, "body_font": "Plus Jakarta Sans", "mono_font": "JetBrains Mono", "bg_hex": "#FBF7F0", "surface_hex": "#F3EBDD", "fg_hex": "#1E1915", "accent_hex": "#9A3412", "muted_hex": "#6B5E53", "border_radius_px": 14, "letter_spacing_em": -0.025, "tagline": "Human warmth in an era of synthetic interfaces.", "master_info": {"display_label": "Fraunces (Optical Soft Serif)", "google_family": "Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,300..900;1,9..144,0..100,0..1,400..800", "css_name": "Fraunces", "filename": "Fraunces.ttf", "category": "serif", "axes": {"wght": [300, 900], "opsz": [9, 144], "SOFT": [0, 100], "WONK": [0, 1]}, "copyright": "Copyright 2020 The Fraunces Project Authors (Undercase Type)", "default_body": "Plus Jakarta Sans", "default_mono": "JetBrains Mono"}}, "kinetic neo-brutalist ai": {"master": "syne", "axes": {"wght": 800}, "body_font": "Manrope", "mono_font": "Space Mono", "bg_hex": "#111111", "surface_hex": "#1C1C1C", "fg_hex": "#F7F7F2", "accent_hex": "#D9F99D", "muted_hex": "#A3A3A3", "border_radius_px": 2, "letter_spacing_em": -0.04, "tagline": "Unmistakable presence at machine speed.", "master_info": {"display_label": "Syne (Avant-Garde Wide Display)", "google_family": "Syne:wght@400..800", "css_name": "Syne", "filename": "Syne.ttf", "category": "sans-serif", "axes": {"wght": [400, 800]}, "copyright": "Copyright 2020 The Syne Project Authors (Bonjour Monde)", "default_body": "Manrope", "default_mono": "Space Mono"}}, "minimalist founder serif": {"master": "newsreader", "axes": {"wght": 620, "opsz": 64}, "body_font": "Source Sans 3", "mono_font": "IBM Plex Mono", "bg_hex": "#F8F7F4", "surface_hex": "#EFECE6", "fg_hex": "#18181B", "accent_hex": "#1D4ED8", "muted_hex": "#52525B", "border_radius_px": 8, "letter_spacing_em": -0.02, "tagline": "Built to look like a category leader on Day 1.", "master_info": {"display_label": "Newsreader (Editorial Luxury Serif)", "google_family": "Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..700", "css_name": "Newsreader", "filename": "Newsreader.ttf", "category": "serif", "axes": {"wght": [300, 800], "opsz": [6, 72]}, "copyright": "Copyright 2020 The Newsreader Project Authors (Production Type)", "default_body": "Source Sans 3", "default_mono": "IBM Plex Mono"}}, "bold yc wordmark": {"master": "archivo", "axes": {"wght": 850, "wdth": 88}, "body_font": "Work Sans", "mono_font": "Space Mono", "bg_hex": "#FFFFFF", "surface_hex": "#F4F4F5", "fg_hex": "#09090B", "accent_hex": "#EA580C", "muted_hex": "#52525B", "border_radius_px": 6, "letter_spacing_em": -0.03, "tagline": "Clear, heavy, impossible to forget.", "master_info": {"display_label": "Archivo (Bold Condensed Merch & Poster Sans)", "google_family": "Archivo:wdth,wght@62.5..125,400..900", "css_name": "Archivo", "filename": "Archivo.ttf", "category": "sans-serif", "axes": {"wght": [400, 900], "wdth": [62.5, 125]}, "copyright": "Copyright 2017 The Archivo Project Authors (Omnibus-Type)", "default_body": "Work Sans", "default_mono": "Space Mono"}}, "editorial luxury dtc": {"master": "cormorant", "axes": {"wght": 650}, "body_font": "Jost", "mono_font": "IBM Plex Mono", "bg_hex": "#F9F6F2", "surface_hex": "#EFE9E1", "fg_hex": "#1C1917", "accent_hex": "#7C2D12", "muted_hex": "#78716C", "border_radius_px": 2, "letter_spacing_em": 0.02, "tagline": "Quiet luxury engineered for modern commerce.", "master_info": {"display_label": "Cormorant Garamond (High-Contrast Wedding Serif)", "google_family": "Cormorant+Garamond:ital,wght@0,400..700;1,400..700", "css_name": "Cormorant Garamond", "filename": "CormorantGaramond.ttf", "category": "serif", "axes": {"wght": [400, 700]}, "copyright": "Copyright 2015 Christian Thalmann (Catharsis Fonts)", "default_body": "Jost", "default_mono": "IBM Plex Mono"}}, "playful indie hardware": {"master": "fraunces", "axes": {"wght": 780, "opsz": 72, "SOFT": 100, "WONK": 1}, "body_font": "DM Sans", "mono_font": "JetBrains Mono", "bg_hex": "#FFFDF7", "surface_hex": "#FEF3C7", "fg_hex": "#1F2937", "accent_hex": "#DC2626", "muted_hex": "#4B5563", "border_radius_px": 16, "letter_spacing_em": -0.02, "tagline": "Tactile, joyful, unmistakably yours.", "master_info": {"display_label": "Fraunces (Optical Soft Serif)", "google_family": "Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,300..900;1,9..144,0..100,0..1,400..800", "css_name": "Fraunces", "filename": "Fraunces.ttf", "category": "serif", "axes": {"wght": [300, 900], "opsz": [9, 144], "SOFT": [0, 100], "WONK": [0, 1]}, "copyright": "Copyright 2020 The Fraunces Project Authors (Undercase Type)", "default_body": "Plus Jakarta Sans", "default_mono": "JetBrains Mono"}}, "editorial black-tie gazette": {"master": "playfair", "axes": {"wght": 700, "opsz": 72}, "body_font": "Lora", "mono_font": "IBM Plex Mono", "bg_hex": "#FAF8F3", "surface_hex": "#F2EDE4", "fg_hex": "#181615", "accent_hex": "#6B4E3D", "muted_hex": "#5E564F", "border_radius_px": 0, "letter_spacing_em": 0.01, "tagline": "Together with their families, joyfully invite you.", "master_info": {"display_label": "Playfair Display (Classic Editorial & Cyrillic)", "google_family": "Playfair+Display:ital,opsz,wght@0,5..1200,400..900;1,5..1200,400..800", "css_name": "Playfair Display", "filename": "PlayfairDisplay.ttf", "category": "serif", "axes": {"wght": [400, 900], "opsz": [5, 120]}, "copyright": "Copyright 2017 The Playfair Display Project Authors (Claus Eggers Sorensen)", "default_body": "Lora", "default_mono": "IBM Plex Mono"}}, "botanical amalfi serif": {"master": "cormorant", "axes": {"wght": 600}, "body_font": "Jost", "mono_font": "IBM Plex Mono", "bg_hex": "#FBFBF7", "surface_hex": "#EEF2E6", "fg_hex": "#1F2B1E", "accent_hex": "#3F6212", "muted_hex": "#5C6B57", "border_radius_px": 4, "letter_spacing_em": 0.03, "tagline": "Sunlit elegance for an unforgettable weekend.", "master_info": {"display_label": "Cormorant Garamond (High-Contrast Wedding Serif)", "google_family": "Cormorant+Garamond:ital,wght@0,400..700;1,400..700", "css_name": "Cormorant Garamond", "filename": "CormorantGaramond.ttf", "category": "serif", "axes": {"wght": [400, 700]}, "copyright": "Copyright 2015 Christian Thalmann (Catharsis Fonts)", "default_body": "Jost", "default_mono": "IBM Plex Mono"}}, "modern minimalist arch": {"master": "newsreader", "axes": {"wght": 520, "opsz": 48}, "body_font": "DM Sans", "mono_font": "IBM Plex Mono", "bg_hex": "#FCFAF8", "surface_hex": "#F4EFEA", "fg_hex": "#1C1917", "accent_hex": "#854D0E", "muted_hex": "#78716C", "border_radius_px": 24, "letter_spacing_em": 0.015, "tagline": "Two names, one timeless evening.", "master_info": {"display_label": "Newsreader (Editorial Luxury Serif)", "google_family": "Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..700", "css_name": "Newsreader", "filename": "Newsreader.ttf", "category": "serif", "axes": {"wght": [300, 800], "opsz": [6, 72]}, "copyright": "Copyright 2020 The Newsreader Project Authors (Production Type)", "default_body": "Source Sans 3", "default_mono": "IBM Plex Mono"}}, "vintage heirloom script": {"master": "fraunces", "axes": {"wght": 580, "opsz": 96, "SOFT": 90, "WONK": 1}, "body_font": "Lora", "mono_font": "IBM Plex Mono", "bg_hex": "#FDF8F5", "surface_hex": "#F7ECE6", "fg_hex": "#2C1D1B", "accent_hex": "#881337", "muted_hex": "#7C6360", "border_radius_px": 8, "letter_spacing_em": 0.0, "tagline": "A timeless heirloom printed to treasure forever.", "master_info": {"display_label": "Fraunces (Optical Soft Serif)", "google_family": "Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,300..900;1,9..144,0..100,0..1,400..800", "css_name": "Fraunces", "filename": "Fraunces.ttf", "category": "serif", "axes": {"wght": [300, 900], "opsz": [9, 144], "SOFT": [0, 100], "WONK": [0, 1]}, "copyright": "Copyright 2020 The Fraunces Project Authors (Undercase Type)", "default_body": "Plus Jakarta Sans", "default_mono": "JetBrains Mono"}}, "70s retro coffee club": {"master": "fraunces", "axes": {"wght": 860, "opsz": 110, "SOFT": 100, "WONK": 1}, "body_font": "Work Sans", "mono_font": "Space Mono", "bg_hex": "#FDF6E9", "surface_hex": "#F5E4C3", "fg_hex": "#2B1B12", "accent_hex": "#C2410C", "muted_hex": "#7C5A43", "border_radius_px": 18, "letter_spacing_em": -0.03, "tagline": "Warm vintage punch engineered for shirts & stickers.", "master_info": {"display_label": "Fraunces (Optical Soft Serif)", "google_family": "Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,300..900;1,9..144,0..100,0..1,400..800", "css_name": "Fraunces", "filename": "Fraunces.ttf", "category": "serif", "axes": {"wght": [300, 900], "opsz": [9, 144], "SOFT": [0, 100], "WONK": [0, 1]}, "copyright": "Copyright 2020 The Fraunces Project Authors (Undercase Type)", "default_body": "Plus Jakarta Sans", "default_mono": "JetBrains Mono"}}, "high-ctr youtube punch": {"master": "archivo", "axes": {"wght": 900, "wdth": 78}, "body_font": "DM Sans", "mono_font": "Space Mono", "bg_hex": "#0F1014", "surface_hex": "#1B1D24", "fg_hex": "#FFFFFF", "accent_hex": "#FACC15", "muted_hex": "#A1A1AA", "border_radius_px": 6, "letter_spacing_em": -0.02, "tagline": "Readable at 120px on mobile feeds.", "master_info": {"display_label": "Archivo (Bold Condensed Merch & Poster Sans)", "google_family": "Archivo:wdth,wght@62.5..125,400..900", "css_name": "Archivo", "filename": "Archivo.ttf", "category": "sans-serif", "axes": {"wght": [400, 900], "wdth": [62.5, 125]}, "copyright": "Copyright 2017 The Archivo Project Authors (Omnibus-Type)", "default_body": "Work Sans", "default_mono": "Space Mono"}}, "varsity merch heavy": {"master": "archivo", "axes": {"wght": 880, "wdth": 112}, "body_font": "Manrope", "mono_font": "Space Mono", "bg_hex": "#F8FAFC", "surface_hex": "#E2E8F0", "fg_hex": "#0F172A", "accent_hex": "#B91C1C", "muted_hex": "#475569", "border_radius_px": 4, "letter_spacing_em": 0.01, "tagline": "Clean vinyl cuts and bold athletic presence.", "master_info": {"display_label": "Archivo (Bold Condensed Merch & Poster Sans)", "google_family": "Archivo:wdth,wght@62.5..125,400..900", "css_name": "Archivo", "filename": "Archivo.ttf", "category": "sans-serif", "axes": {"wght": [400, 900], "wdth": [62.5, 125]}, "copyright": "Copyright 2017 The Archivo Project Authors (Omnibus-Type)", "default_body": "Work Sans", "default_mono": "Space Mono"}}, "handcrafted sticker bold": {"master": "bricolage", "axes": {"wght": 800, "wdth": 100, "opsz": 72}, "body_font": "Plus Jakarta Sans", "mono_font": "Space Mono", "bg_hex": "#FFFBF5", "surface_hex": "#FDE68A", "fg_hex": "#1E1B4B", "accent_hex": "#0D9488", "muted_hex": "#475569", "border_radius_px": 20, "letter_spacing_em": -0.025, "tagline": "Crisp low-node vector curves built for Cricut & Canva.", "master_info": {"display_label": "Bricolage Grotesque (Expressive Neo-Grotesk)", "google_family": "Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800", "css_name": "Bricolage Grotesque", "filename": "BricolageGrotesque.ttf", "category": "sans-serif", "axes": {"wght": [300, 800], "wdth": [75, 100], "opsz": [12, 96]}, "copyright": "Copyright 2023 The Bricolage Grotesque Project Authors (Mathieu Triay)", "default_body": "DM Sans", "default_mono": "IBM Plex Mono"}}, "tokyo editorial serif": {"master": "notoserifjp", "axes": {"wght": 700}, "body_font": "DM Sans", "mono_font": "IBM Plex Mono", "bg_hex": "#F9F7F3", "surface_hex": "#EFECE5", "fg_hex": "#171717", "accent_hex": "#B91C1C", "muted_hex": "#57534E", "border_radius_px": 4, "letter_spacing_em": 0.02, "tagline": "Refined Japanese & Latin editorial contrast.", "master_info": {"display_label": "Noto Serif JP (Japanese + Editorial Latin)", "google_family": "Noto+Serif+JP:wght@300..900", "css_name": "Noto Serif JP", "filename": "NotoSerifJP.ttf", "category": "serif", "axes": {"wght": [300, 900]}, "copyright": "Copyright 2018 The Noto Project Authors (Adobe & Google)", "default_body": "DM Sans", "default_mono": "IBM Plex Mono"}}, "seoul modern hangul": {"master": "notoserifkr", "axes": {"wght": 700}, "body_font": "DM Sans", "mono_font": "IBM Plex Mono", "bg_hex": "#FAFAFA", "surface_hex": "#F1F5F9", "fg_hex": "#0F172A", "accent_hex": "#2563EB", "muted_hex": "#475569", "border_radius_px": 8, "letter_spacing_em": -0.01, "tagline": "Crisp Korean & Latin digital brand presence.", "master_info": {"display_label": "Noto Serif KR (Korean + Editorial Latin)", "google_family": "Noto+Serif+KR:wght@300..900", "css_name": "Noto Serif KR", "filename": "NotoSerifKR.ttf", "category": "serif", "axes": {"wght": [300, 900]}, "copyright": "Copyright 2018 The Noto Project Authors (Adobe & Google)", "default_body": "DM Sans", "default_mono": "IBM Plex Mono"}}, "dubai geometric arabic": {"master": "cairo", "axes": {"wght": 750, "slnt": 0}, "body_font": "DM Sans", "mono_font": "IBM Plex Mono", "bg_hex": "#0C1218", "surface_hex": "#15202B", "fg_hex": "#F8FAFC", "accent_hex": "#D97706", "muted_hex": "#94A3B8", "border_radius_px": 8, "letter_spacing_em": 0.0, "tagline": "Bilingual Arabic & Latin geometric authority.", "master_info": {"display_label": "Cairo (Modern Arabic + Latin Geometric)", "google_family": "Cairo:slnt,wght@-11..11,300..900", "css_name": "Cairo", "filename": "Cairo.ttf", "category": "sans-serif", "axes": {"wght": [300, 900], "slnt": [-11, 11]}, "copyright": "Copyright 2016 The Cairo Project Authors (Mohamed Gaber)", "default_body": "DM Sans", "default_mono": "IBM Plex Mono"}}};
-const I18N = {
-  en: { h1:"Kill the Inter AI-Slop Look in 10 Seconds", sub:"Tune a real SIL OFL 1.1 variable display font live, scan your URL's AI-Slop Score, and export a self-hosted ZIP with WOFF2/TTF + 9-section DESIGN.md + Tailwind v3/v4 OKLCH tokens + SVG wordmark.", cta:"Unlock Complete Self-Hosted ZIP", pro:"Unlock 5-Kit Pro / API Key", trust:"Instant ZIP · Global Stripe Checkout (Cards, Apple Pay, Google Pay, Local Currency)" },
-  es: { h1:"Elimina el look genérico Inter de IA en 10 segundos", sub:"Ajusta una tipografía variable SIL OFL 1.1 en vivo y exporta un ZIP autohospedado con WOFF2/TTF + DESIGN.md + tokens OKLCH Tailwind v3/v4 + logotipo SVG.", cta:"Desbloquear Kit ZIP Completo", pro:"Pase Pro 5 Kits / API", trust:"Descarga ZIP al instante · Stripe Global (Tarjetas, Apple Pay, Google Pay)" },
-  fr: { h1:"Éliminez le look générique Inter IA en 10 secondes", sub:"Personnalisez une police variable SIL OFL 1.1 en direct et exportez un ZIP auto-hébergé : WOFF2/TTF + DESIGN.md + tokens OKLCH Tailwind v3/v4 + logo SVG.", cta:"Débloquer le Kit ZIP Complet", pro:"Pass Pro 5 Kits / API", trust:"Téléchargement immédiat · Paiement Stripe mondial (Carte, Apple Pay, Google Pay)" },
-  de: { h1:"Schluss mit dem generischen Inter-KI-Look in 10 Sekunden", sub:"Passe eine echte SIL OFL 1.1 Variable-Font live an und exportiere dein Self-Hosted ZIP mit WOFF2/TTF + DESIGN.md + Tailwind v3/v4 OKLCH-Tokens + SVG-Wortmarke.", cta:"Komplettes ZIP-Kit freischalten", pro:"5-Kit Pro / API-Pass", trust:"Sofortiger ZIP-Download · Weltweiter Stripe Checkout (Karte, Apple Pay, Google Pay)" },
-  pt: { h1:"Abandone o visual genérico Inter de IA em 10 segundos", sub:"Ajuste uma fonte variável SIL OFL 1.1 ao vivo e exporte um ZIP auto-hospedado com WOFF2/TTF + DESIGN.md + tokens OKLCH Tailwind v3/v4 + logotipo SVG.", cta:"Desbloquear Kit ZIP Completo", pro:"Passe Pro 5 Kits / API", trust:"Download ZIP imediato · Stripe Global (Cartão, Apple Pay, Google Pay)" },
-  ja: { h1:"10秒で「ありがちなAI製Interデザイン」から脱却", sub:"SIL OFL 1.1可変ディスプレイフォントをライブ調整。WOFF2/TTF＋9章DESIGN.md＋Tailwind v3/v4 OKLCHトークン＋SVGロゴをZIPで即書き出し。", cta:"完全版ZIPキットを解除", pro:"5キットPro / APIキー", trust:"即時ZIPダウンロード・Stripe決済（カード / Apple Pay / Google Pay / 現地通貨）" },
-  ko: { h1:"10초 만에 뻔한 AI Inter 템플릿 디자인에서 탈출하세요", sub:"SIL OFL 1.1 가변 폰트를 실시간 조정하고 WOFF2/TTF + DESIGN.md + Tailwind v3/v4 OKLCH 토큰 + SVG 워드마크를 ZIP으로 즉시 다운로드하세요.", cta:"전체 ZIP 키트 잠금 해제", pro:"5-키트 Pro / API 키", trust:"즉시 ZIP 다운로드 · 글로벌 Stripe 결제 (카드, Apple Pay, Google Pay)" },
-  zh: { h1:"10秒告别千篇一律的 AI Inter 模板风", sub:"实时调节 SIL OFL 1.1 可变展示字体，一键导出自托管 ZIP：WOFF2/TTF + 9章 DESIGN.md + Tailwind v3/v4 OKLCH 令牌 + 专属 SVG 徽标。", cta:"解锁完整自托管 ZIP 套件", pro:"5套 Pro / API 密钥", trust:"即时 ZIP 下载 · Stripe 全球支付（银行卡 / Apple Pay / Google Pay）" }
+const PRESETS = {
+  "swiss editorial fintech": { master:"bricolage", axes:{wght:760,wdth:92,opsz:72}, body_font:"DM Sans", mono_font:"IBM Plex Mono", bg_hex:"#FAF8F4", surface_hex:"#FFFFFF", fg_hex:"#11110F", accent_hex:"#C84312", muted_hex:"#5E5A53", border_radius_px:6, letter_spacing_em:-0.035, tagline:"Precision capital infrastructure built with restraint.", master_info:{display_label:"Bricolage Grotesque",css_name:"Bricolage Grotesque",category:"sans-serif"} },
+  "obsidian terminal saas": { master:"recursive", axes:{wght:780,CASL:0.15,MONO:0.85,slnt:-4}, body_font:"DM Sans", mono_font:"IBM Plex Mono", bg_hex:"#0B0E11", surface_hex:"#131920", fg_hex:"#F1F5F9", accent_hex:"#10B981", muted_hex:"#94A3B8", border_radius_px:4, letter_spacing_em:-0.03, tagline:"Engineered signal. Zero generic defaults.", master_info:{display_label:"Recursive Mono",css_name:"Recursive",category:"monospace"} },
+  "warm craft studio": { master:"fraunces", axes:{wght:720,opsz:96,SOFT:80,WONK:1}, body_font:"Plus Jakarta Sans", mono_font:"IBM Plex Mono", bg_hex:"#FBF7F0", surface_hex:"#F2E9DB", fg_hex:"#1E1915", accent_hex:"#9A3412", muted_hex:"#6B5E53", border_radius_px:14, letter_spacing_em:-0.025, tagline:"Human warmth in an era of synthetic interfaces.", master_info:{display_label:"Fraunces Soft Serif",css_name:"Fraunces",category:"serif"} },
+  "kinetic neo-brutalist ai": { master:"syne", axes:{wght:800}, body_font:"DM Sans", mono_font:"IBM Plex Mono", bg_hex:"#111111", surface_hex:"#1B1B1B", fg_hex:"#F7F7F2", accent_hex:"#D9F99D", muted_hex:"#A3A3A3", border_radius_px:2, letter_spacing_em:-0.04, tagline:"Unmistakable presence at machine speed.", master_info:{display_label:"Syne Wide Display",css_name:"Syne",category:"sans-serif"} },
+  "tokyo editorial serif": { master:"notoserifjp", axes:{wght:700}, body_font:"DM Sans", mono_font:"IBM Plex Mono", bg_hex:"#F9F7F3", surface_hex:"#EFECE5", fg_hex:"#171717", accent_hex:"#B91C1C", muted_hex:"#57534E", border_radius_px:4, letter_spacing_em:0.01, tagline:"Refined Japanese & Latin editorial contrast.", master_info:{display_label:"Noto Serif JP",css_name:"Noto Serif JP",category:"serif"} },
+  "dubai geometric arabic": { master:"cairo", axes:{wght:760,slnt:0}, body_font:"DM Sans", mono_font:"IBM Plex Mono", bg_hex:"#0C1218", surface_hex:"#15202B", fg_hex:"#F8FAFC", accent_hex:"#D97706", muted_hex:"#94A3B8", border_radius_px:8, letter_spacing_em:0.0, tagline:"Bilingual Arabic & Latin geometric authority.", master_info:{display_label:"Cairo Bilingual",css_name:"Cairo",category:"sans-serif"} },
+  "bold yc wordmark": { master:"archivo", axes:{wght:860,wdth:88}, body_font:"DM Sans", mono_font:"IBM Plex Mono", bg_hex:"#FFFFFF", surface_hex:"#F4F4F5", fg_hex:"#09090B", accent_hex:"#EA580C", muted_hex:"#52525B", border_radius_px:6, letter_spacing_em:-0.03, tagline:"Clear, heavy, impossible to forget.", master_info:{display_label:"Archivo Heavy",css_name:"Archivo",category:"sans-serif"} },
+  "minimalist founder serif": { master:"newsreader", axes:{wght:640,opsz:64}, body_font:"DM Sans", mono_font:"IBM Plex Mono", bg_hex:"#F8F7F4", surface_hex:"#EFECE6", fg_hex:"#18181B", accent_hex:"#1D4ED8", muted_hex:"#52525B", border_radius_px:8, letter_spacing_em:-0.02, tagline:"Built to look like a category leader on Day 1.", master_info:{display_label:"Newsreader Serif",css_name:"Newsreader",category:"serif"} },
+  "editorial luxury dtc": { master:"cormorant", axes:{wght:650}, body_font:"DM Sans", mono_font:"IBM Plex Mono", bg_hex:"#F9F6F2", surface_hex:"#EFE9E1", fg_hex:"#1C1917", accent_hex:"#7C2D12", muted_hex:"#78716C", border_radius_px:2, letter_spacing_em:0.02, tagline:"Quiet luxury engineered for modern commerce.", master_info:{display_label:"Cormorant Garamond",css_name:"Cormorant Garamond",category:"serif"} },
+  "playful indie hardware": { master:"fraunces", axes:{wght:780,opsz:72,SOFT:100,WONK:1}, body_font:"DM Sans", mono_font:"IBM Plex Mono", bg_hex:"#FFFDF7", surface_hex:"#FEF3C7", fg_hex:"#1F2937", accent_hex:"#DC2626", muted_hex:"#4B5563", border_radius_px:16, letter_spacing_em:-0.02, tagline:"Tactile, joyful, unmistakably yours.", master_info:{display_label:"Fraunces Wonky",css_name:"Fraunces",category:"serif"} },
+  "seoul modern hangul": { master:"notoserifkr", axes:{wght:700}, body_font:"DM Sans", mono_font:"IBM Plex Mono", bg_hex:"#FAFAFA", surface_hex:"#F1F5F9", fg_hex:"#0F172A", accent_hex:"#2563EB", muted_hex:"#475569", border_radius_px:8, letter_spacing_em:-0.01, tagline:"Crisp Korean & Latin digital brand presence.", master_info:{display_label:"Noto Serif KR",css_name:"Noto Serif KR",category:"serif"} },
+  "editorial black-tie gazette": { master:"playfair", axes:{wght:700,opsz:72}, body_font:"Lora", mono_font:"IBM Plex Mono", bg_hex:"#FAF8F3", surface_hex:"#F2EDE4", fg_hex:"#181615", accent_hex:"#6B4E3D", muted_hex:"#5E564F", border_radius_px:0, letter_spacing_em:0.01, tagline:"Together with their families, joyfully invite you.", master_info:{display_label:"Playfair Display",css_name:"Playfair Display",category:"serif"} },
+  "botanical amalfi serif": { master:"cormorant", axes:{wght:600}, body_font:"DM Sans", mono_font:"IBM Plex Mono", bg_hex:"#FBFBF7", surface_hex:"#EEF2E6", fg_hex:"#1F2B1E", accent_hex:"#3F6212", muted_hex:"#5C6B57", border_radius_px:4, letter_spacing_em:0.03, tagline:"Sunlit elegance for an unforgettable weekend.", master_info:{display_label:"Cormorant Garamond",css_name:"Cormorant Garamond",category:"serif"} },
+  "modern minimalist arch": { master:"newsreader", axes:{wght:520,opsz:48}, body_font:"DM Sans", mono_font:"IBM Plex Mono", bg_hex:"#FCFAF8", surface_hex:"#F4EFEA", fg_hex:"#1C1917", accent_hex:"#854D0E", muted_hex:"#78716C", border_radius_px:20, letter_spacing_em:0.015, tagline:"Two names, one timeless evening.", master_info:{display_label:"Newsreader Arch",css_name:"Newsreader",category:"serif"} },
+  "vintage heirloom script": { master:"fraunces", axes:{wght:580,opsz:96,SOFT:90,WONK:1}, body_font:"Lora", mono_font:"IBM Plex Mono", bg_hex:"#FDF8F5", surface_hex:"#F7ECE6", fg_hex:"#2C1D1B", accent_hex:"#881337", muted_hex:"#7C6360", border_radius_px:8, letter_spacing_em:0.0, tagline:"A timeless heirloom printed to treasure forever.", master_info:{display_label:"Fraunces Heirloom",css_name:"Fraunces",category:"serif"} },
+  "70s retro coffee club": { master:"fraunces", axes:{wght:860,opsz:110,SOFT:100,WONK:1}, body_font:"DM Sans", mono_font:"IBM Plex Mono", bg_hex:"#FDF6E9", surface_hex:"#F5E4C3", fg_hex:"#2B1B12", accent_hex:"#C2410C", muted_hex:"#7C5A43", border_radius_px:18, letter_spacing_em:-0.03, tagline:"Warm vintage punch engineered for shirts & stickers.", master_info:{display_label:"Fraunces Retro",css_name:"Fraunces",category:"serif"} },
+  "high-ctr youtube punch": { master:"archivo", axes:{wght:900,wdth:78}, body_font:"DM Sans", mono_font:"IBM Plex Mono", bg_hex:"#0F1014", surface_hex:"#1B1D24", fg_hex:"#FFFFFF", accent_hex:"#FACC15", muted_hex:"#A1A1AA", border_radius_px:6, letter_spacing_em:-0.02, tagline:"Readable at 120px on mobile feeds.", master_info:{display_label:"Archivo Punch",css_name:"Archivo",category:"sans-serif"} },
+  "varsity merch heavy": { master:"archivo", axes:{wght:880,wdth:112}, body_font:"DM Sans", mono_font:"IBM Plex Mono", bg_hex:"#F8FAFC", surface_hex:"#E2E8F0", fg_hex:"#0F172A", accent_hex:"#B91C1C", muted_hex:"#475569", border_radius_px:4, letter_spacing_em:0.01, tagline:"Clean vinyl cuts and bold athletic presence.", master_info:{display_label:"Archivo Varsity",css_name:"Archivo",category:"sans-serif"} },
+  "handcrafted sticker bold": { master:"bricolage", axes:{wght:800,wdth:100,opsz:72}, body_font:"Plus Jakarta Sans", mono_font:"IBM Plex Mono", bg_hex:"#FFFBF5", surface_hex:"#FDE68A", fg_hex:"#1E1B4B", accent_hex:"#0D9488", muted_hex:"#475569", border_radius_px:20, letter_spacing_em:-0.025, tagline:"Crisp low-node vector curves built for Cricut & Canva.", master_info:{display_label:"Bricolage Bold",css_name:"Bricolage Grotesque",category:"sans-serif"} }
 };
+
+const I18N = {
+  en: { h1:"Kill the Generic Inter AI Look in 10 Seconds.", sub:"Drag the curtain below to compare stock AI-generated Inter/indigo slop against your live compiled typography & OKLCH identity. Export a 17-file commercial ZIP ready for Cursor, Claude Code, Next.js & shadcn/ui.", cta:"Unlock 17-File Commercial ZIP", pro:"Unlock 5-Kit Pro + API", trust:"Instant ZIP download · Stripe Global Checkout (Apple Pay, Google Pay, Cards, Local Currencies)" },
+  es: { h1:"Elimina el look genérico Inter de IA en 10 segundos.", sub:"Desliza la cortina interactiva para comparar el diseño genérico Inter/índigo frente a tu sistema tipográfico y tokens OKLCH. Exporta un ZIP comercial de 17 archivos.", cta:"Desbloquear ZIP de 17 Archivos", pro:"Pase Pro 5 Kits + API", trust:"Descarga ZIP al instante · Stripe Global (Apple Pay, Google Pay, Tarjetas)" },
+  fr: { h1:"Éliminez le look générique Inter IA en 10 secondes.", sub:"Faites glisser le rideau pour comparer le style Inter/indigo générique à votre identité typographique OKLCH. Exportez un ZIP commercial de 17 fichiers.", cta:"Débloquer le ZIP 17 Fichiers", pro:"Pass Pro 5 Kits + API", trust:"Téléchargement immédiat · Stripe Global (Apple Pay, Google Pay, Cartes)" },
+  de: { h1:"Schluss mit dem generischen Inter-KI-Look in 10 Sekunden.", sub:"Ziehe den Vorhang, um Standard-Inter-Slop mit deiner eigenen variablen Typografie & OKLCH-Palette zu vergleichen. Exportiere das 17-Dateien-ZIP.", cta:"17-Dateien Commercial-ZIP laden", pro:"5-Kit Pro + API Pass", trust:"Sofortiger ZIP-Download · Stripe Global (Apple Pay, Google Pay, Karte)" },
+  pt: { h1:"Abandone o visual genérico Inter de IA em 10 segundos.", sub:"Arraste a cortina para comparar o visual genérico Inter/índigo com sua tipografia variável e tokens OKLCH. Exporte um ZIP comercial de 17 arquivos.", cta:"Desbloquear ZIP de 17 Arquivos", pro:"Passe Pro 5 Kits + API", trust:"Download imediato · Stripe Global (Apple Pay, Google Pay, Cartões)" },
+  ja: { h1:"10秒で「ありがちなAI製Interデザイン」から脱却。", sub:"スライダーをドラッグして汎用Interデザインとカスタム可変フォント＋OKLCHデザインを即時比較。17ファイルの商用ZIPをそのまま書き出せます。", cta:"17ファイル商用ZIPを解除", pro:"5キットPro + APIキー", trust:"即時ZIPダウンロード・Stripe決済（Apple Pay / Google Pay / カード）" },
+  ko: { h1:"10초 만에 뻔한 AI Inter 템플릿 디자인에서 탈출하세요.", sub:"슬라이더를 드래그해 기본 Inter 디자인과 맞춤형 가변 폰트·OKLCH 시스템을 비교하고 17개 파일 상용 ZIP을 즉시 받으세요.", cta:"17개 파일 상용 ZIP 잠금 해제", pro:"5-키트 Pro + API 키", trust:"즉시 ZIP 다운로드 · Stripe 글로벌 결제 (Apple Pay, Google Pay, 카드)" },
+  zh: { h1:"10秒告别千篇一律的 AI Inter 模板风。", sub:"拖动下方对比幕布，实时对比千篇一律的 Inter 紫色渐变模板与您的专属可变字体 + OKLCH 品牌系统，一键导出 17 个生产级文件 ZIP。", cta:"解锁 17 文件商用 ZIP 套件", pro:"5套 Pro + API 密钥", trust:"即时 ZIP 下载 · Stripe 全球支付（Apple Pay / Google Pay / 银行卡）" }
+};
+
 const ANGLE_DEFAULTS = {
-  vibe: {
-    brand: "VerveOps",
-    presets: ["Swiss Editorial Fintech", "Obsidian Terminal SaaS", "Warm Craft Studio", "Kinetic Neo-Brutalist AI", "Tokyo Editorial Serif", "Dubai Geometric Arabic"],
-    h1: "Kill the Inter AI-Slop Look in 10 Seconds",
-    sub: "Tune a real SIL OFL 1.1 variable display font live, scan your URL's AI-Slop Score, and export a self-hosted ZIP with compiled WOFF2/TTF + DESIGN.md + dual Tailwind v3/v4 OKLCH tokens + bespoke SVG wordmark.",
-    lbl: "Brand / App Name",
-    sec: "Copy 1-Line Live 24h Trial Script"
-  },
-  brand: {
-    brand: "Kestrel",
-    presets: ["Bold YC Wordmark", "Minimalist Founder Serif", "Editorial Luxury DTC", "Playful Indie Hardware", "Seoul Modern Hangul"],
-    h1: "Launch-Night Micro-Brand Kit in 10 Seconds",
-    sub: "Enter your brand name. Compile a bespoke SVG wordmark, favicon, OG social card, and custom-instantiated display webfont ready for launch.",
-    lbl: "Startup / Brand Name",
-    sec: "Copy 1-Line Live 24h Trial Script"
-  },
-  wedding: {
-    brand: "Clara & Julian",
-    presets: ["Editorial Black-Tie Gazette", "Botanical Amalfi Serif", "Modern Minimalist Arch", "Vintage Heirloom Script"],
-    h1: "Zero-Edit Bespoke Wedding Suite + Free Animated Evite",
-    sub: "Type your names once. Download a free animated Save-the-Date video or unlock 300-DPI US 5x7 & Global ISO A5 bleed print PDFs, Wedding Gazette, monogram & custom font.",
-    lbl: "Couple Names",
-    sec: "Download Free Animated Save-the-Date MP4"
-  },
-  creator: {
-    brand: "Sunday Roast Club",
-    presets: ["70s Retro Coffee Club", "High-CTR YouTube Punch", "Varsity Merch Heavy", "Handcrafted Sticker Bold"],
-    h1: "POD-Safe Signature Font + 12 Cut-Ready SVG Badges",
-    sub: "Generate a commercial-safe display font for YouTube thumbnails, Canva & Cricut — bundled with 12 low-node vector badges and a buyer-hashed POD License PDF.",
-    lbl: "Channel / Merch Brand",
-    sec: "Copy 1-Line Live 24h Trial Script"
-  }
+  vibe: { brand:"VerveOps", presets:["Swiss Editorial Fintech","Obsidian Terminal SaaS","Warm Craft Studio","Kinetic Neo-Brutalist AI","Tokyo Editorial Serif","Dubai Geometric Arabic"], h1:"Kill the Generic Inter AI Look in 10 Seconds.", sub:"Drag the curtain below to compare stock AI-generated Inter/indigo slop against your live compiled typography & OKLCH identity. Export a 17-file commercial ZIP ready for Cursor, Claude Code, Next.js & shadcn/ui.", lbl:"Brand / App Name", sec:"Copy 1-Line Live 24h Trial Script" },
+  brand: { brand:"Kestrel", presets:["Bold YC Wordmark","Minimalist Founder Serif","Editorial Luxury DTC","Playful Indie Hardware","Kinetic Neo-Brutalist AI","Seoul Modern Hangul"], h1:"Launch-Night Micro-Brand Kit in 10 Seconds.", sub:"Skip $65 logo subscriptions. Drag the live preview, tune variable typography, and export crisp SVG wordmarks, favicons, 1200×630 OG cards & self-hosted WOFF2 fonts.", lbl:"Startup / Brand Name", sec:"Copy 1-Line Live 24h Trial Script" },
+  wedding: { brand:"Clara & Julian", presets:["Editorial Black-Tie Gazette","Botanical Amalfi Serif","Modern Minimalist Arch","Vintage Heirloom Script"], h1:"Editorial Wedding Suite + Free Animated Evite.", sub:"Type your couple names once. Download a free animated Save-the-Date MP4 immediately, or unlock 300-DPI US 5×7 & Global ISO A5 bleed PDFs, Wedding Gazette & bespoke monogram.", lbl:"Couple Names", sec:"Download Free Animated Save-the-Date MP4" },
+  creator: { brand:"Sunday Roast Club", presets:["70s Retro Coffee Club","High-CTR YouTube Punch","Varsity Merch Heavy","Handcrafted Sticker Bold"], h1:"POD-Safe Signature Font + 12 Cut-Ready SVGs.", sub:"Generate a commercial-safe display font for YouTube thumbnails, Canva & Cricut — bundled with 12 low-node vector badges and a buyer-hashed POD License PDF.", lbl:"Channel / Merch Brand", sec:"Copy 1-Line Live 24h Trial Script" }
 };
 
 const PAGE_T0 = performance.now();
@@ -288,7 +486,8 @@ let state = {
   singleCents: 100,
   agencyCents: 1900,
   selectedTier: "single",
-  activeMockup: "after",
+  activeMockup: "split",
+  splitPct: 38,
   mockupEnteredAt: performance.now(),
   recipe: null,
   compiled: null,
@@ -297,38 +496,125 @@ let state = {
 
 function track(eventType, extra = {}) {
   if (!API_BASE) return;
-  const payload = {
-    session_id: state.sessionId, angle: state.angle, genome_id: state.genomeId,
-    event_type: eventType, elapsed_ms: Math.round(performance.now() - PAGE_T0),
-    dwell_ms: extra.dwell_ms || 0, element_id: extra.element_id || "",
-    numeric_value: extra.numeric_value || 0, tag: extra.tag || ""
-  };
   fetch(API_BASE + "/api/telemetry", {
-    method: "POST", headers: {"Content-Type":"application/json"},
-    body: JSON.stringify(payload), keepalive: true
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({
+      session_id: state.sessionId, angle: state.angle, genome_id: state.genomeId,
+      event_type: eventType, elapsed_ms: Math.round(performance.now() - PAGE_T0),
+      dwell_ms: extra.dwell_ms || 0, element_id: extra.element_id || "",
+      numeric_value: extra.numeric_value || 0, tag: extra.tag || ""
+    }), keepalive: true
   }).catch(()=>{});
 }
-
 function markFirst(el, tag) {
-  if (!state.firstActed) {
-    state.firstActed = true;
-    track("first_interaction", { element_id: el, tag: tag || el });
-  }
+  if (!state.firstActed) { state.firstActed = true; track("first_interaction", { element_id: el, tag: tag || el }); }
 }
+
+function escHtml(s) { return String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 
 function currentRecipeLocal() {
   const vibe = (document.getElementById("vibeInput").value || "Swiss Editorial Fintech").trim();
   const base = PRESETS[vibe.toLowerCase()] || PRESETS[ANGLE_DEFAULTS[state.angle].presets[0].toLowerCase()];
-  const w = Number(document.getElementById("wRange").value);
-  const tr = Number(document.getElementById("tRange").value) / 1000;
-  const rad = Number(document.getElementById("rRange").value);
   const rec = JSON.parse(JSON.stringify(base));
   rec.brand_name = (document.getElementById("brandName").value || ANGLE_DEFAULTS[state.angle].brand).trim();
   rec.vibe = vibe;
-  rec.axes.wght = w;
-  rec.letter_spacing_em = tr;
-  rec.border_radius_px = rad;
+  rec.axes.wght = Number(document.getElementById("wRange").value);
+  rec.letter_spacing_em = Number(document.getElementById("tRange").value) / 1000;
+  rec.border_radius_px = Number(document.getElementById("rRange").value);
   return rec;
+}
+
+function renderAfterApp(r) {
+  const fam = `'${r.master_info.css_name}', ${r.master_info.category}`;
+  const fvs = Object.entries(r.axes || {}).map(([k,v]) => `"${k}" ${v}`).join(", ");
+  const brand = escHtml(r.brand_name);
+  const ini = escHtml((r.brand_name.split(/\s+/).slice(0,2).map(w=>w[0]||"").join("") || "A").toUpperCase());
+  const rad = r.border_radius_px;
+  const subCol = r.muted_hex;
+  return `<div class="app-shell" style="background:${r.bg_hex};color:${r.fg_hex};font-family:'${r.body_font}',sans-serif;">
+    <div>
+      <div class="app-nav">
+        <div class="app-brand">
+          <span style="width:26px;height:26px;border-radius:${Math.min(10,rad+2)}px;background:${r.fg_hex};color:${r.bg_hex};display:inline-grid;place-items:center;font-family:${fam};font-size:0.8rem;position:relative;">${ini}<i style="position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:99px;background:${r.accent_hex};"></i></span>
+          <span style="font-family:${fam};font-variation-settings:${fvs};letter-spacing:${r.letter_spacing_em}em;">${brand}</span>
+        </div>
+        <div class="app-links"><span>Overview</span><span>Ledger</span><span>Deploy</span><span>API</span></div>
+        <span style="padding:5px 11px;border-radius:${rad}px;background:${r.accent_hex};color:${r.bg_hex};font-size:0.74rem;font-weight:700;">Launch →</span>
+      </div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;color:${r.accent_hex};font-weight:600;margin-bottom:8px;">● BESPOKE IDENTITY · ${escHtml(r.master_info.display_label.toUpperCase())}</div>
+      <h2 class="app-hero-h" style="font-family:${fam};font-variation-settings:${fvs};font-weight:${r.axes.wght};letter-spacing:${r.letter_spacing_em}em;">${brand} — ${escHtml(r.tagline)}</h2>
+      <p class="app-hero-p" style="color:${subCol};">Self-hosted <code>${escHtml(r.master_info.css_name)}</code> display lockup paired with <strong>${escHtml(r.body_font)}</strong> and deterministic OKLCH surfaces.</p>
+      <div class="app-btns">
+        <span class="app-btn" style="background:${r.accent_hex};color:${r.bg_hex};border-radius:${rad}px;">Start Building</span>
+        <span class="app-btn" style="background:${r.surface_hex};color:${r.fg_hex};border:1px solid rgba(128,128,128,0.24);border-radius:${rad}px;">Inspect Tokens</span>
+      </div>
+    </div>
+    <div class="bento">
+      <div class="b-card" style="background:${r.surface_hex};border-radius:${rad}px;">
+        <div class="b-k">Visual Recall</div>
+        <div class="b-v" style="font-family:${fam};font-variation-settings:${fvs};color:${r.accent_hex};">9.4 / 10</div>
+        <div class="b-s" style="color:${subCol};">Zero generic Inter tells</div>
+      </div>
+      <div class="b-card" style="background:${r.surface_hex};border-radius:${rad}px;">
+        <div class="b-k">Net Revenue</div>
+        <div class="b-v" style="font-family:${fam};font-variation-settings:${fvs};">$48,920</div>
+        <div class="b-s" style="color:${subCol};">+34.2% MoM · Live</div>
+      </div>
+      <div class="b-card" style="background:${r.surface_hex};border-radius:${rad}px;">
+        <div class="b-k">Font Payload</div>
+        <div class="b-v" style="font-family:${fam};font-variation-settings:${fvs};">24 KB</div>
+        <div class="b-s" style="color:${subCol};">Brotli WOFF2 · Self-hosted</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderBeforeSlop(r) {
+  const brand = escHtml(r.brand_name);
+  return `<div class="app-shell" style="background:#FFFFFF;color:#111827;font-family:'Inter',system-ui,sans-serif;">
+    <div>
+      <div class="app-nav" style="border-bottom-color:#E5E7EB;">
+        <div class="app-brand" style="font-family:'Inter',sans-serif;">
+          <span style="width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#6366F1,#9333EA);color:#fff;display:inline-grid;place-items:center;font-size:0.78rem;">✦</span>
+          <span>${brand} AI</span>
+        </div>
+        <div class="app-links" style="color:#6B7280;"><span>Features</span><span>Pricing</span><span>About</span><span>Login</span></div>
+        <span style="padding:5px 11px;border-radius:999px;background:#4F46E5;color:#fff;font-size:0.74rem;font-weight:600;">Get Started</span>
+      </div>
+      <div style="display:inline-block;padding:3px 10px;border-radius:999px;background:#EEF2FF;color:#4F46E5;font-size:0.7rem;font-weight:600;margin-bottom:8px;">✨ Powered by Next-Gen AI</div>
+      <h2 class="app-hero-h" style="font-family:'Inter',sans-serif;font-weight:700;letter-spacing:-0.02em;background:linear-gradient(90deg,#4F46E5,#9333EA);-webkit-background-clip:text;color:transparent;">Supercharge ${brand} With AI Today</h2>
+      <p class="app-hero-p" style="color:#6B7280;">Elevate your workflow and unleash seamless productivity with our revolutionary all-in-one AI platform.</p>
+      <div class="app-btns">
+        <span class="app-btn" style="background:linear-gradient(90deg,#4F46E5,#7C3AED);color:#fff;border-radius:10px;">Start Free Trial</span>
+        <span class="app-btn" style="background:#F3F4F6;color:#374151;border:1px solid #E5E7EB;border-radius:10px;">Learn More</span>
+      </div>
+    </div>
+    <div class="bento">
+      <div class="b-card" style="background:#F9FAFB;border-color:#E5E7EB;border-radius:12px;">
+        <div class="b-k" style="color:#6B7280;">AI-Slop Score</div>
+        <div class="b-v" style="color:#4F46E5;">86 / 100</div>
+        <div class="b-s" style="color:#6B7280;">Stock Inter + indigo gradient</div>
+      </div>
+      <div class="b-card" style="background:#F9FAFB;border-color:#E5E7EB;border-radius:12px;">
+        <div class="b-k" style="color:#6B7280;">Differentiation</div>
+        <div class="b-v" style="color:#374151;">Low</div>
+        <div class="b-s" style="color:#6B7280;">Looks like 10,000 templates</div>
+      </div>
+      <div class="b-card" style="background:#F9FAFB;border-color:#E5E7EB;border-radius:12px;">
+        <div class="b-k" style="color:#6B7280;">Template Font</div>
+        <div class="b-v" style="color:#374151;">Inter</div>
+        <div class="b-s" style="color:#6B7280;">Default system fallback</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function updateSplitVisual(pct) {
+  state.splitPct = Math.max(8, Math.min(92, pct));
+  const after = document.getElementById("splitAfter");
+  const handle = document.getElementById("splitHandle");
+  if (after) after.style.clipPath = `inset(0 0 0 ${state.splitPct}%)`;
+  if (handle) handle.style.left = state.splitPct + "%";
 }
 
 function renderStage() {
@@ -336,64 +622,121 @@ function renderStage() {
   const stage = document.getElementById("previewStage");
   const fam = `'${r.master_info.css_name}', ${r.master_info.category}`;
   const fvs = Object.entries(r.axes || {}).map(([k,v]) => `"${k}" ${v}`).join(", ");
-  const swatches = [r.bg_hex, r.surface_hex, r.fg_hex, r.accent_hex, r.muted_hex]
-    .map(c => `<div class="swatch" title="${c}" style="background:${c}"></div>`).join("");
+  const brand = escHtml(r.brand_name);
+  const slugGuess = r.brand_name.toLowerCase().replace(/[^a-z0-9]/g,"") || "yourapp";
+  const ini = escHtml((r.brand_name.split(/\s+/).slice(0,2).map(w=>w[0]||"").join("") || "A").toUpperCase());
+  document.getElementById("stageMeta").textContent = `${r.master_info.display_label} · wght ${r.axes.wght} · ${r.border_radius_px}px`;
 
-  if (state.activeMockup === "before") {
-    stage.style.background = "#FFFFFF"; stage.style.color = "#111827";
-    stage.innerHTML = `<div class="stage-inner" style="font-family:Inter,system-ui,sans-serif;">
-      <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:#EEF2FF;color:#4F46E5;font-size:0.75rem;font-weight:700;">BEFORE · GENERIC AI-SLOP DEFAULT</span>
-      <h2 style="font-size:2.4rem;font-weight:700;margin:16px 0 10px;background:linear-gradient(90deg,#4F46E5,#9333EA);-webkit-background-clip:text;color:transparent;">Supercharge ${r.brand_name}</h2>
-      <p style="color:#6B7280;max-width:460px;">Identical to thousands of stock Inter + indigo-gradient apps shipped by coding agents.</p>
-      <span style="display:inline-block;margin-top:10px;padding:10px 18px;border-radius:10px;background:#4F46E5;color:#fff;font-weight:600;">Get Started</span>
-    </div>`;
-    return;
-  }
-  if (state.activeMockup === "wordmark") {
-    stage.style.background = r.bg_hex; stage.style.color = r.fg_hex;
-    const initials = r.brand_name.split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase() || "A";
-    stage.innerHTML = `<div class="stage-inner">
-      <div style="font-size:0.76rem;text-transform:uppercase;letter-spacing:0.08em;color:${r.muted_hex};margin-bottom:14px;">INCLUDED BESPOKE SVG WORDMARK + APP ICON</div>
-      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:24px;border-radius:${r.border_radius_px}px;background:${r.surface_hex};border:1px solid rgba(128,128,128,0.18);">
-        <div style="width:68px;height:68px;border-radius:${Math.min(20, r.border_radius_px+6)}px;background:${r.fg_hex};color:${r.bg_hex};display:flex;align-items:center;justify-content:center;font-family:${fam};font-size:1.9rem;font-weight:800;position:relative;">${initials}<span style="position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:99px;background:${r.accent_hex};"></span></div>
-        <div style="font-family:${fam};font-variation-settings:${fvs};font-size:2.6rem;font-weight:${r.axes.wght};letter-spacing:${r.letter_spacing_em}em;">${r.brand_name}</div>
+  if (state.activeMockup === "split") {
+    stage.innerHTML = `<div class="browser-chrome">
+      <div class="chrome-top">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="url-bar">https://${slugGuess}.com</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:#666;">Drag curtain ↔</div>
       </div>
-      <div class="swatch-row">${swatches}</div>
-      <div class="meta-line">Exported as crisp standalone wordmark.svg + favicon.svg + 1200×630 og-card.svg</div>
+      <div class="split-wrap" id="splitWrap">
+        <span class="corner-tag tag-left">BEFORE · GENERIC INTER SLOP</span>
+        <span class="corner-tag tag-right">AFTER · YOUR COMPILED KIT</span>
+        <div class="split-layer split-before">${renderBeforeSlop(r)}</div>
+        <div class="split-layer split-after" id="splitAfter" style="clip-path:inset(0 0 0 ${state.splitPct}%);">${renderAfterApp(r)}</div>
+        <div class="split-handle" id="splitHandle" style="left:${state.splitPct}%;"><span class="split-knob">↔ DRAG</span></div>
+      </div>
+    </div>
+    <div class="sw-row">
+      ${[["Canvas",r.bg_hex],["Surface",r.surface_hex],["Ink",r.fg_hex],["Accent",r.accent_hex],["Muted",r.muted_hex]].map(([n,c]) =>
+        `<span class="sw-chip"><span class="sw-box" style="background:${c}"></span>${n} ${c}</span>`
+      ).join("")}
+    </div>`;
+
+    const wrap = document.getElementById("splitWrap");
+    let dragging = false;
+    const move = (clientX) => {
+      const rect = wrap.getBoundingClientRect();
+      updateSplitVisual(((clientX - rect.left) / rect.width) * 100);
+    };
+    wrap.addEventListener("pointerdown", (e) => {
+      dragging = true; wrap.setPointerCapture(e.pointerId); move(e.clientX);
+      markFirst("split_curtain", "drag_curtain");
+      track("live_edit_burst", { element_id: "split_curtain", tag: "curtain_drag" });
+    });
+    wrap.addEventListener("pointermove", (e) => { if (dragging) move(e.clientX); });
+    wrap.addEventListener("pointerup", () => { dragging = false; });
+    return;
+  }
+
+  if (state.activeMockup === "wordmark") {
+    stage.innerHTML = `<div style="display:grid;gap:16px;">
+      <div style="background:${r.bg_hex};color:${r.fg_hex};padding:26px;border-radius:10px;border:1px solid rgba(128,128,128,0.2);">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:${r.muted_hex};margin-bottom:14px;">BESPOKE WORDMARK.SVG + APP ICON FAVICON.SVG</div>
+        <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:24px;border-radius:${r.border_radius_px}px;background:${r.surface_hex};border:1px solid rgba(128,128,128,0.18);">
+          <div style="width:68px;height:68px;border-radius:${Math.min(18,r.border_radius_px+6)}px;background:${r.fg_hex};color:${r.bg_hex};display:grid;place-items:center;font-family:${fam};font-size:1.85rem;font-weight:${r.axes.wght};position:relative;">${ini}<span style="position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:99px;background:${r.accent_hex};"></span></div>
+          <div style="font-family:${fam};font-variation-settings:${fvs};font-size:clamp(2rem,4vw,2.9rem);font-weight:${r.axes.wght};letter-spacing:${r.letter_spacing_em}em;line-height:1;">${brand}</div>
+        </div>
+      </div>
+      <div class="og-preview" style="background:${r.bg_hex};color:${r.fg_hex};">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-family:${fam};font-weight:${r.axes.wght};">● ${brand}</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:0.7rem;padding:4px 9px;border-radius:999px;background:${r.surface_hex};color:${r.accent_hex};">1200 × 630 OG-CARD.SVG</span>
+        </div>
+        <div>
+          <div style="font-family:${fam};font-variation-settings:${fvs};font-size:clamp(1.8rem,3.4vw,2.75rem);font-weight:${r.axes.wght};letter-spacing:${r.letter_spacing_em}em;line-height:1.05;margin-bottom:10px;">${brand}</div>
+          <div style="font-size:0.98rem;color:${r.muted_hex};max-width:460px;">${escHtml(r.tagline)}</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;color:${r.muted_hex};">
+          <span>${slugGuess}.com</span>
+          <span style="padding:6px 13px;border-radius:${r.border_radius_px}px;background:${r.accent_hex};color:${r.bg_hex};font-weight:700;">Explore →</span>
+        </div>
+      </div>
     </div>`;
     return;
   }
-  if (state.activeMockup === "code") {
-    stage.style.background = "#0F172A"; stage.style.color = "#E2E8F0";
-    stage.innerHTML = `<div class="stage-inner"><pre class="code-box"># DESIGN.md — ${r.brand_name}
-Display Master: ${r.master_info.display_label} (SIL OFL 1.1)
-Instantiated:   display.woff2 + display.ttf (Reserved Font Names stripped)
-Axes:           ${fvs}
-Body / Mono:    ${r.body_font} / ${r.mono_font}
-Palette:        ${r.bg_hex} | ${r.surface_hex} | ${r.fg_hex} | ${r.accent_hex}
-ZIP Contents:   display.woff2, display.ttf, OFL.txt, LICENSE-SUMMARY.txt,
-                DESIGN.md, cursor-design-system.mdc, AGENT-INSTALL-PROMPT.txt,
-                tokens.css, tailwind.v3.config.js, tailwind.v4.theme.css,
-                wordmark.svg, favicon.svg, surface-bg.svg, og-card.svg</pre></div>`;
+
+  if (state.activeMockup === "shadcn") {
+    const radRem = (r.border_radius_px / 16).toFixed(3);
+    stage.innerHTML = `<pre class="code-panel">/* shadcn-theme.css — paste straight into app/globals.css */
+@font-face {
+  font-family: '${brand} Display';
+  src: url('./display.woff2') format('woff2'), url('./display.ttf') format('truetype');
+  font-weight: ${r.axes.wght};
+  font-display: swap;
+}
+
+:root {
+  --radius: ${radRem}rem;
+  --background: ${r.bg_hex};      /* compiled to perceptual OKLCH in ZIP */
+  --foreground: ${r.fg_hex};
+  --card: ${r.surface_hex};
+  --primary: ${r.accent_hex};
+  --muted-foreground: ${r.muted_hex};
+  --font-display: '${brand} Display', '${r.master_info.css_name}', ${r.master_info.category};
+  --font-sans: '${r.body_font}', system-ui, sans-serif;
+  --font-mono: '${r.mono_font}', ui-monospace, monospace;
+}
+
+/* next-font-setup.tsx (included in ZIP) */
+import localFont from "next/font/local";
+export const brandDisplay = localFont({ src: "./fonts/display.woff2", variable: "--font-display" });</pre>`;
     return;
   }
-  stage.style.background = r.bg_hex; stage.style.color = r.fg_hex;
-  stage.innerHTML = `<div class="stage-inner">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
-      <span style="font-family:${fam};font-weight:800;font-size:1.1rem;">● ${r.brand_name}</span>
-      <span style="font-size:0.75rem;padding:4px 10px;border-radius:999px;background:${r.surface_hex};color:${r.accent_hex};font-weight:700;">${r.master_info.display_label}</span>
-    </div>
-    <h2 contenteditable="true" id="liveHeroEdit" class="editable-hero" style="font-family:${fam};font-variation-settings:${fvs};font-size:clamp(2rem,4vw,3.15rem);line-height:1.03;letter-spacing:${r.letter_spacing_em}em;margin:0 0 14px;">${r.brand_name} — ${r.tagline}</h2>
-    <p style="font-family:'${r.body_font}',sans-serif;color:${r.muted_hex};max-width:520px;margin:0 0 18px;">Click the headline above to test your own copy live, or drag the sliders on the left. Paired with <strong>${r.body_font}</strong> &amp; <strong>${r.mono_font}</strong>.</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;">
-      <span style="padding:10px 18px;border-radius:${r.border_radius_px}px;background:${r.accent_hex};color:${r.bg_hex};font-weight:700;font-size:0.9rem;">Primary Action</span>
-      <span style="padding:10px 18px;border-radius:${r.border_radius_px}px;background:${r.surface_hex};color:${r.fg_hex};border:1px solid rgba(128,128,128,0.22);font-weight:600;font-size:0.9rem;">Elevated Surface</span>
-    </div>
-    <div class="swatch-row">${swatches}</div>
-    <div class="meta-line">Variable Axes: ${fvs} · Radius: ${r.border_radius_px}px</div>
-  </div>`;
-  const ed = document.getElementById("liveHeroEdit");
-  if (ed) ed.addEventListener("input", () => { markFirst("liveHeroEdit","edit"); track("live_edit_burst", { tag: state.activeMockup }); });
+
+  stage.innerHTML = `<pre class="code-panel">${slugGuess}-kit.zip  (17 production files · self-hosted · commercial-safe)
+├── display.woff2               # Instantiated SIL OFL 1.1 Brotli display font
+├── display.ttf                 # Desktop / print / Figma / Canva TrueType binary
+├── OFL.txt                     # Verbatim SIL Open Font License 1.1 provenance
+├── LICENSE-SUMMARY.txt         # Transparent commercial rights & buyer receipt
+├── DESIGN.md                   # 9-section visual spec for Cursor / Claude Code
+├── cursor-design-system.mdc    # Drop-in .cursor/rules/ enforcement file
+├── AGENT-INSTALL-PROMPT.txt    # 1-paste prompt to apply kit across your repo
+├── shadcn-theme.css            # Drop-in :root OKLCH tokens for shadcn/ui
+├── next-font-setup.tsx         # Ready-to-drop Next.js App Router localFont()
+├── tokens.css                  # Framework-agnostic CSS custom properties
+├── tailwind.v4.theme.css       # Tailwind CSS v4 @theme OKLCH block
+├── tailwind.v3.config.js       # Tailwind CSS v3 theme extension
+├── brand-sheet.html            # Interactive local specimen & 1-click hex copier
+├── wordmark.svg                # Crisp standalone vector wordmark
+├── favicon.svg                 # Crisp vector app icon / browser tab icon
+├── surface-bg.svg              # Subtle architectural background surface
+└── og-card.svg                 # 1200×630 Open Graph social share card</pre>`;
 }
 
 function applyAngle(angle, presetOverride = "", brandOverride = "") {
@@ -410,10 +753,22 @@ function applyAngle(angle, presetOverride = "", brandOverride = "") {
   document.getElementById("vibeInput").value = firstPreset;
 
   const list = document.getElementById("presetList");
-  list.innerHTML = d.presets.map((p,i) => `<button type="button" class="preset-btn ${p===firstPreset?'active':''}" data-preset="${p}">${p}</button>`).join("");
-  list.querySelectorAll(".preset-btn").forEach(btn => btn.addEventListener("click", () => {
+  list.innerHTML = d.presets.map(name => {
+    const p = PRESETS[name.toLowerCase()];
+    const active = name === firstPreset ? "active" : "";
+    const shortName = name.split(" ").slice(0,2).join(" ");
+    return `<button type="button" class="p-card ${active}" data-preset="${name}">
+      <div class="p-top">
+        <span class="p-title" style="font-family:'${p.master_info.css_name}',${p.master_info.category};">${shortName}</span>
+        <span class="p-dots"><span class="p-dot" style="background:${p.bg_hex}"></span><span class="p-dot" style="background:${p.accent_hex}"></span></span>
+      </div>
+      <span class="p-font">${p.master_info.display_label}</span>
+    </button>`;
+  }).join("");
+
+  list.querySelectorAll(".p-card").forEach(btn => btn.addEventListener("click", () => {
     markFirst("preset_btn", btn.dataset.preset);
-    list.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+    list.querySelectorAll(".p-card").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     document.getElementById("vibeInput").value = btn.dataset.preset;
     const p = PRESETS[btn.dataset.preset.toLowerCase()];
@@ -468,28 +823,21 @@ async function compileLive() {
   if (!API_BASE) return null;
   const r = currentRecipeLocal();
   const res = await fetch(API_BASE + "/api/compile-preview", {
-    method: "POST",
-    headers: {"Content-Type":"application/json"},
+    method:"POST", headers:{"Content-Type":"application/json"},
     body: JSON.stringify({
-      session_id: state.sessionId,
-      angle: state.angle,
-      genome_id: state.genomeId,
-      brand_name: r.brand_name,
-      vibe: r.vibe,
+      session_id: state.sessionId, angle: state.angle, genome_id: state.genomeId,
+      brand_name: r.brand_name, vibe: r.vibe,
       overrides: { wght: r.axes.wght, letter_spacing_em: r.letter_spacing_em, border_radius_px: r.border_radius_px }
     })
   });
   const d = await res.json();
   if (d.ok) {
-    state.compiled = d;
-    state.recipe = d.recipe;
-    renderStage();
+    state.compiled = d; state.recipe = d.recipe; renderStage();
     track("preview_rendered", { numeric_value: d.qa_report?.compile_ms || 0, tag: d.recipe_source || "live" });
   }
   return d;
 }
 
-// Bind controls
 document.querySelectorAll("#angleTabs .nav-tab").forEach(btn => btn.addEventListener("click", () => {
   markFirst("angle_tab", btn.dataset.angle);
   applyAngle(btn.dataset.angle);
@@ -514,21 +862,23 @@ document.getElementById("brandName").addEventListener("input", () => {
   renderStage();
 });
 
-document.querySelectorAll("#mockTabs .mock-tab").forEach(tab => tab.addEventListener("click", () => {
+document.querySelectorAll("#mockTabs .vtab").forEach(tab => tab.addEventListener("click", () => {
   const now = performance.now();
+  markFirst("mock_tab", tab.dataset.mockup);
   track("mockup_switched", { dwell_ms: Math.round(now - state.mockupEnteredAt), tag: tab.dataset.mockup });
   state.activeMockup = tab.dataset.mockup;
   state.mockupEnteredAt = now;
-  document.querySelectorAll("#mockTabs .mock-tab").forEach(t => t.classList.remove("active"));
+  document.querySelectorAll("#mockTabs .vtab").forEach(t => t.classList.remove("active"));
   tab.classList.add("active");
   renderStage();
 }));
 
-document.querySelectorAll(".tier-card").forEach(card => {
+document.querySelectorAll(".tier").forEach(card => {
   card.addEventListener("mouseenter", () => track("price_tier_hovered", { tag: card.dataset.tier }));
   card.addEventListener("click", () => {
+    markFirst("tier", card.dataset.tier);
     state.selectedTier = card.dataset.tier;
-    document.querySelectorAll(".tier-card").forEach(c => c.classList.remove("selected"));
+    document.querySelectorAll(".tier").forEach(c => c.classList.remove("selected"));
     card.classList.add("selected");
     updatePriceUI();
     track("price_tier_selected", { tag: state.selectedTier });
@@ -542,70 +892,67 @@ async function runUrlRoast(rawUrl) {
   markFirst("scanBtn", "url_scan");
   track("url_scanned", { tag: "url_audit" });
   const b = document.getElementById("slopBanner");
-  b.classList.remove("hidden"); b.textContent = "Scanning public typography, palette & template tells...";
+  b.classList.remove("hidden"); b.textContent = "Scanning public typography & palette tells...";
   try {
     const res = await fetch(API_BASE + "/api/scan-slop", {
-      method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ url })
+      method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ url })
     });
     const d = await res.json();
     if (!d.ok) { b.textContent = d.error || "Unable to scan URL"; return; }
-    const brandGuess = (d.detected_title || d.domain || "Your App").split(/[|\-–—:]/)[0].trim().slice(0, 36) || d.domain;
+    const brandGuess = (d.detected_title || d.domain || "Your App").split(/[|\-–—:]/)[0].trim().slice(0, 32) || d.domain;
     document.getElementById("brandName").value = brandGuess;
     const col = d.slop_score <= 30 ? "#22C55E" : (d.slop_score <= 55 ? "#F59E0B" : "#EF4444");
     const grade = d.slop_score <= 30 ? "Crisp" : (d.slop_score <= 55 ? "Generic" : "AI-Slop Alert");
     const shareUrl = `https://buckrosen.github.io/antislop-kit/?scan=${encodeURIComponent(d.domain)}`;
     const badgeMd = `[![AI-Slop Score](${API_BASE}/api/badge?url=${encodeURIComponent(d.domain)})](${shareUrl})`;
-    b.innerHTML = `<div class="score-meter">
-        <div class="score-num" style="color:${col}">${d.slop_score}/100</div>
-        <div style="font-size:0.82rem;"><strong>${d.domain}</strong> · ${grade}<br/><span style="color:#A8A29E;">Projected after kit: <strong style="color:#4ADE80;">${d.projected_after_score}/100</strong></span></div>
-        <div class="score-bar-track"><div class="score-bar-fill" style="width:${d.slop_score}%;background:${col};"></div></div>
+    b.innerHTML = `<div class="score-row">
+        <div class="score-big" style="color:${col}">${d.slop_score}/100</div>
+        <div><strong>${escHtml(d.domain)}</strong> · ${grade}<br/><span style="color:#A8A29E;">After kit: <strong style="color:#4ADE80;">${d.projected_after_score}/100</strong></span></div>
+        <div class="bar-bg"><div class="bar-fg" style="width:${d.slop_score}%;background:${col};"></div></div>
       </div>` +
-      (d.signals||[]).map(s => `• ${s.label}`).join("<br/>") +
-      `<div class="roast-share-row">
-        <button type="button" class="roast-mini-btn" id="copyRoastLink">Copy Shareable Roast Link</button>
-        <button type="button" class="roast-mini-btn" id="copyRoastBadge">Copy Live README Badge</button>
-        <button type="button" class="roast-mini-btn" id="compareInterBtn" style="background:#EA580C;border-color:#EA580C;">Fix ${brandGuess} Below →</button>
+      (d.signals||[]).slice(0,3).map(s => `• ${escHtml(s.label)}`).join("<br/>") +
+      `<div class="mini-actions">
+        <button type="button" class="mini-btn" id="copyRoastLink">Copy Share Link</button>
+        <button type="button" class="mini-btn" id="copyRoastBadge">Copy README Badge</button>
       </div>`;
     document.getElementById("copyRoastLink").onclick = () => {
-      navigator.clipboard?.writeText(`My site ${d.domain} scored ${d.slop_score}/100 on the AI-Slop Scanner: ${shareUrl}`).catch(()=>{});
-      document.getElementById("copyRoastLink").textContent = "Copied share text!";
+      navigator.clipboard?.writeText(`${d.domain} scored ${d.slop_score}/100 on the AI-Slop Scanner: ${shareUrl}`).catch(()=>{});
+      document.getElementById("copyRoastLink").textContent = "Copied!";
     };
     document.getElementById("copyRoastBadge").onclick = () => {
       navigator.clipboard?.writeText(badgeMd).catch(()=>{});
-      document.getElementById("copyRoastBadge").textContent = "Copied README Markdown!";
+      document.getElementById("copyRoastBadge").textContent = "Copied!";
     };
-    document.getElementById("compareInterBtn").onclick = () => {
-      document.getElementById("checkoutBtn").scrollIntoView({ behavior: "smooth", block: "center" });
-    };
-    state.recipe = currentRecipeLocal(); renderStage();
-  } catch (e) { b.textContent = "Live scanner reconnecting — try again in a moment."; }
+    state.recipe = currentRecipeLocal();
+    renderStage();
+  } catch (e) { b.textContent = "Scanner reconnecting — retry in a moment."; }
 }
-document.getElementById("scanUrl").addEventListener("keydown", (e) => {
-  if (e.key === "Enter") { e.preventDefault(); runUrlRoast(); }
-});
+document.getElementById("scanUrl").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); runUrlRoast(); } });
 document.getElementById("scanBtn").addEventListener("click", () => runUrlRoast());
-document.querySelectorAll(".roast-chip").forEach(ch => ch.addEventListener("click", () => runUrlRoast(ch.dataset.sample)));
+document.querySelectorAll(".chip").forEach(ch => ch.addEventListener("click", () => runUrlRoast(ch.dataset.sample)));
 
 document.getElementById("checkoutBtn").addEventListener("click", async () => {
   const note = document.getElementById("actionNote");
-  if (!API_BASE) { note.textContent = "Compiler offline right now — free MIT presets remain available on GitHub."; return; }
-  note.textContent = "Compiling real SIL OFL 1.1 WOFF2/TTF bundle & opening secure Stripe Checkout...";
+  markFirst("checkoutBtn", state.selectedTier);
+  if (!API_BASE) { note.textContent = "Compiler offline — free MIT presets remain on GitHub."; return; }
+  note.textContent = "Compiling 17-file SIL OFL 1.1 ZIP & opening Stripe Checkout...";
   track("checkout_started", { tag: state.selectedTier });
   try {
     const comp = await compileLive();
     if (!comp || !comp.ok) { note.textContent = "Compile error — please retry."; return; }
     const res = await fetch(API_BASE + "/api/checkout", {
-      method: "POST", headers: {"Content-Type":"application/json"},
+      method:"POST", headers:{"Content-Type":"application/json"},
       body: JSON.stringify({ session_id: state.sessionId, kit_id: comp.kit_id, tier: state.selectedTier, referrer_kit_slug: qs.get("ref") || "" })
     });
     const chk = await res.json();
-    if (chk.checkout_url) { window.location.href = chk.checkout_url; }
-    else { note.textContent = chk.error || "Checkout unavailable"; }
-  } catch (e) { note.textContent = "Connection hiccup — please retry in a few seconds."; }
+    if (chk.checkout_url) window.location.href = chk.checkout_url;
+    else note.textContent = chk.error || "Checkout unavailable";
+  } catch (e) { note.textContent = "Connection hiccup — please retry."; }
 });
 
 document.getElementById("secondaryBtn").addEventListener("click", async () => {
   const note = document.getElementById("actionNote");
+  markFirst("secondaryBtn", state.angle);
   if (!API_BASE) return;
   note.textContent = "Compiling preview artifact...";
   const comp = await compileLive();
@@ -618,37 +965,34 @@ document.getElementById("secondaryBtn").addEventListener("click", async () => {
     const tag = `<script defer src="${comp.trial_script_url}"></scr` + `ipt>`;
     navigator.clipboard?.writeText(tag).catch(()=>{});
     track("trial_snippet_copied", { tag: comp.recipe.master });
-    note.textContent = "Copied 1-line 24h trial script! Paste in <head> of Lovable, Bolt, v0, or Next.js.";
+    note.textContent = "Copied 1-line 24h trial script! Paste into <head> of Next.js, Bolt, Lovable or v0.";
   }
 });
 
 document.querySelectorAll(".poll-btn").forEach(btn => btn.addEventListener("click", () => {
+  markFirst("poll", btn.dataset.poll);
   track("exit_poll_submitted", { tag: btn.dataset.poll });
-  document.getElementById("exitPollBar").innerHTML = "<span>Thanks — behavioral signal logged.</span>";
+  document.getElementById("exitPollBar").innerHTML = "<span>Signal logged — thanks for training the studio.</span>";
 }));
 
 async function bootstrapBackend(explicitAngle = "") {
   try {
-    const cfgRes = await fetch("./api-origin.json?_=" + Date.now());
-    const cfg = await cfgRes.json();
+    const cfg = await (await fetch("./api-origin.json?_=" + Date.now())).json();
     if (!cfg.api_base) return;
     API_BASE = cfg.api_base.replace(/\/$/, "");
     const sidParam = state.sessionId && state.sessionId.startsWith("ses_") ? "&session_id=" + encodeURIComponent(state.sessionId) : "";
     const targetAngle = explicitAngle || state.angle || "vibe";
     const bUrl = API_BASE + "/api/bootstrap?src=gh_pages&angle=" + encodeURIComponent(targetAngle) + sidParam + (qs.get("ref") ? "&ref=" + encodeURIComponent(qs.get("ref")) : "");
-    const bRes = await fetch(bUrl);
-    const b = await bRes.json();
+    const b = await (await fetch(bUrl)).json();
     if (b.ok) {
       state.genomeId = b.genome_id;
       state.sessionId = b.session_id;
       state.singleCents = b.pricing.price_cents;
       state.agencyCents = b.agency_pricing.price_cents;
       if (b.pricing.escalator_active) {
-        document.getElementById("launchPill").textContent = `Founding Buyer #${b.pricing.sale_number}: $${Math.round(state.singleCents/100)} (Next buyer pays $${Math.round(b.pricing.next_price_cents/100)} · Regular $${Math.round(b.pricing.base_price_cents/100)})`;
-      } else if (b.launch_remaining > 0) {
-        document.getElementById("launchPill").textContent = `Early-Bird Launch: ${b.launch_remaining} left at $${Math.round(state.singleCents/100)} (Regular $${Math.round(b.pricing.base_price_cents/100)})`;
+        document.getElementById("launchPill").textContent = `Founding Buyer #${b.pricing.sale_number}: $${Math.round(state.singleCents/100)} USD · Next buyer pays $${Math.round(b.pricing.next_price_cents/100)} · Regular $${Math.round(b.pricing.base_price_cents/100)}`;
       } else {
-        document.getElementById("launchPill").textContent = `Standard Commercial Kit: $${Math.round(state.singleCents/100)}`;
+        document.getElementById("launchPill").textContent = `17-File Commercial Identity Kit: $${Math.round(state.singleCents/100)} USD`;
       }
       document.getElementById("enginePill").textContent = "Live SIL OFL 1.1 Compiler Online";
       applyLang(state.lang);
@@ -656,7 +1000,7 @@ async function bootstrapBackend(explicitAngle = "") {
       if (qs.get("scan")) runUrlRoast(qs.get("scan"));
     }
   } catch (e) {
-    document.getElementById("enginePill").textContent = "Preview Mode (Free GitHub Presets Available)";
+    document.getElementById("enginePill").textContent = "Preview Mode (Free MIT Presets on GitHub)";
   }
 }
 
