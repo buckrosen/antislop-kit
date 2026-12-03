@@ -296,10 +296,9 @@
       <span class="brand-name">Anti-Slop Kit</span>
     </a>
     <nav class="nav-group" id="angleTabs">
-      <button type="button" class="nav-tab active" data-angle="vibe">SaaS &amp; Vibe-Code</button>
-      <button type="button" class="nav-tab" data-angle="brand">Startup Wordmark</button>
-      <button type="button" class="nav-tab" data-angle="wedding">Wedding Suite</button>
-      <button type="button" class="nav-tab" data-angle="creator">POD &amp; Creator</button>
+      <button type="button" class="nav-tab active" data-angle="vibe">Live Specimen Studio</button>
+      <a class="nav-tab" href="https://github.com/buckrosen/antislop-kit#included-free-open-source-presets-presets" target="_blank" style="text-decoration:none;">8 Free MIT Presets</a>
+      <a class="nav-tab" href="https://github.com/buckrosen/antislop-kit#quick-start-1-line-remote-mcp-local-mcp-or-presets" target="_blank" style="text-decoration:none;">MCP Server</a>
     </nav>
     <div class="top-right">
       <select id="langSelect" class="lang-sel" aria-label="Language">
@@ -314,7 +313,7 @@
 
 <div class="ticker">
   <div class="ticker-inner">
-    <div id="launchPill">Founding Buyer #1: $1 USD · Rises +$1 each real sale until $19 regular</div>
+    <div id="launchPill">For indie Next.js, shadcn/ui &amp; Cursor builders who refuse to ship purple-gradient AI templates.</div>
     <div><span class="live-dot"></span><span id="enginePill">Connecting live SIL OFL 1.1 compiler...</span> · Official MCP: <code>io.github.buckrosen/antislop-kit</code></div>
   </div>
 </div>
@@ -369,18 +368,23 @@
         </div>
       </div>
 
-      <div class="tiers">
-        <button type="button" class="tier selected" data-tier="single">
-          <div class="tier-top"><span class="tier-p" id="singlePrice">$1</span><span class="tier-reg">$19</span></div>
-          <div class="tier-sub"><strong>17-File Brand ZIP</strong>Self-hosted + Commercial</div>
+      <div class="fld-lbl"><span>Pay What It's Worth</span><span>100% Commercial License</span></div>
+      <div class="tiers" style="grid-template-columns:1fr 1fr 1fr;">
+        <button type="button" class="tier" data-pwyw="500">
+          <div class="tier-top"><span class="tier-p">$5</span></div>
+          <div class="tier-sub"><strong>Indie</strong>Early / student</div>
         </button>
-        <button type="button" class="tier" data-tier="agency_5">
-          <div class="tier-top"><span class="tier-p" id="agencyPrice">$19</span><span class="tier-reg">$59</span></div>
-          <div class="tier-sub"><strong>5-Kit Pro + API</strong>Multi-app + Agent Key</div>
+        <button type="button" class="tier selected" data-pwyw="1900">
+          <div class="tier-top"><span class="tier-p">$19</span></div>
+          <div class="tier-sub"><strong>Craftsman</strong>Suggested</div>
+        </button>
+        <button type="button" class="tier" data-pwyw="3900">
+          <div class="tier-top"><span class="tier-p">$39</span></div>
+          <div class="tier-sub"><strong>Studio</strong>Supporter</div>
         </button>
       </div>
 
-      <button id="checkoutBtn" type="button" class="cta-main">Unlock 17-File Commercial ZIP — $1 (Reg. $19)</button>
+      <button id="checkoutBtn" type="button" class="cta-main">Download 17-File Commercial ZIP — $19</button>
       <div class="trust-note" style="margin-top:6px;color:var(--ink);font-weight:600;">No account · No subscription · 1-tap Apple Pay / Card → instant .zip</div>
       <button id="secondaryBtn" type="button" class="cta-sec">Copy 1-Line Live 24h Trial Script</button>
 
@@ -487,9 +491,10 @@ let state = {
   angle: ["vibe","brand","wedding","creator"].includes(qs.get("angle")) ? qs.get("angle") : "vibe",
   genomeId: "gh_static",
   sessionId: "gh_" + Math.random().toString(36).slice(2, 12),
-  singleCents: 100,
-  agencyCents: 1900,
+  singleCents: 1900,
+  agencyCents: 3900,
   selectedTier: "single",
+  pwywCents: 1900,
   activeMockup: "split",
   splitPct: 38,
   mockupEnteredAt: performance.now(),
@@ -795,15 +800,8 @@ function applyAngle(angle, presetOverride = "", brandOverride = "") {
 
 function updatePriceUI() {
   const t = I18N[state.lang] || I18N.en;
-  const sUsd = Math.round(state.singleCents / 100);
-  const aUsd = Math.round(state.agencyCents / 100);
-  document.getElementById("singlePrice").textContent = "$" + sUsd;
-  document.getElementById("agencyPrice").textContent = "$" + aUsd;
-  const cents = state.selectedTier === "agency_5" ? state.agencyCents : state.singleCents;
-  const usd = Math.round(cents / 100);
-  const regNote = state.selectedTier === "single" && usd < 19 ? " (Reg. $19)" : "";
-  document.getElementById("checkoutBtn").textContent =
-    (state.selectedTier === "agency_5" ? t.pro : t.cta) + ` — $${usd}${regNote}`;
+  const usd = Math.round((state.pwywCents || 1900) / 100);
+  document.getElementById("checkoutBtn").textContent = `${t.cta} — $${usd}`;
   const tn = document.getElementById("payTrustNote");
   if (tn) tn.textContent = t.trust;
 }
@@ -885,14 +883,15 @@ document.getElementById("inspectFilesLink").addEventListener("click", () => {
 });
 
 document.querySelectorAll(".tier").forEach(card => {
-  card.addEventListener("mouseenter", () => track("price_tier_hovered", { tag: card.dataset.tier }));
+  card.addEventListener("mouseenter", () => track("price_tier_hovered", { tag: "pwyw_" + (card.dataset.pwyw || "1900") }));
   card.addEventListener("click", () => {
-    markFirst("tier", card.dataset.tier);
-    state.selectedTier = card.dataset.tier;
+    const cents = Number(card.dataset.pwyw || 1900);
+    markFirst("tier", "pwyw_" + cents);
+    state.pwywCents = cents;
     document.querySelectorAll(".tier").forEach(c => c.classList.remove("selected"));
     card.classList.add("selected");
     updatePriceUI();
-    track("price_tier_selected", { tag: state.selectedTier });
+    track("price_tier_selected", { tag: "pwyw_" + cents });
   });
 });
 
@@ -953,7 +952,7 @@ document.getElementById("checkoutBtn").addEventListener("click", async () => {
     if (!comp || !comp.ok) { note.textContent = "Compile error — please retry."; return; }
     const res = await fetch(API_BASE + "/api/checkout", {
       method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({ session_id: state.sessionId, kit_id: comp.kit_id, tier: state.selectedTier, referrer_kit_slug: qs.get("ref") || "" })
+      body: JSON.stringify({ session_id: state.sessionId, kit_id: comp.kit_id, tier: "single", custom_price_cents: state.pwywCents || 1900, referrer_kit_slug: qs.get("ref") || "" })
     });
     const chk = await res.json();
     if (chk.checkout_url) window.location.href = chk.checkout_url;
@@ -998,13 +997,6 @@ async function bootstrapBackend(explicitAngle = "") {
     if (b.ok) {
       state.genomeId = b.genome_id;
       state.sessionId = b.session_id;
-      state.singleCents = b.pricing.price_cents;
-      state.agencyCents = b.agency_pricing.price_cents;
-      if (b.pricing.escalator_active) {
-        document.getElementById("launchPill").textContent = `Founding Buyer #${b.pricing.sale_number}: $${Math.round(state.singleCents/100)} USD · Next buyer pays $${Math.round(b.pricing.next_price_cents/100)} · Regular $${Math.round(b.pricing.base_price_cents/100)}`;
-      } else {
-        document.getElementById("launchPill").textContent = `17-File Commercial Identity Kit: $${Math.round(state.singleCents/100)} USD`;
-      }
       document.getElementById("enginePill").textContent = "Live SIL OFL 1.1 Compiler Online";
       applyLang(state.lang);
       track("page_load", { tag: state.angle });
