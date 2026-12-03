@@ -139,7 +139,13 @@
         </button>
       </div>
 
-      <button id="checkoutBtn" type="button" class="btn-primary">Unlock Complete Self-Hosted ZIP ($1)</button>
+      <button id="checkoutBtn" type="button" class="btn-primary">Unlock Complete Commercial ZIP — $1 (Reg. $19)</button>
+      <div style="font-size:0.75rem;color:var(--ink);margin-top:8px;padding:8px 10px;border-radius:7px;background:var(--bg);border:1px solid var(--border);line-height:1.45;">
+        <strong>Inside your instant ZIP (14 files):</strong><br/>
+        ✓ Compiled <code>display.woff2</code> + <code>.ttf</code> + <code>OFL.txt</code><br/>
+        ✓ 9-Section <code>DESIGN.md</code> + Tailwind v3/v4 OKLCH + Cursor <code>.mdc</code><br/>
+        ✓ Bespoke <code>wordmark.svg</code>, <code>favicon.svg</code> &amp; <code>1200×630</code> OG card
+      </div>
       <div style="font-size:0.74rem;color:var(--muted);margin-top:6px;text-align:center;" id="payTrustNote">Instant ZIP download · Global Stripe Checkout (Cards, Apple Pay, Google Pay, Local Currency)</div>
       <button id="secondaryBtn" type="button" class="btn-ghost">Copy 1-Line Live 24h Trial Script</button>
       <div id="actionNote" class="meta-line"></div>
@@ -386,11 +392,15 @@ function applyAngle(angle, presetOverride = "", brandOverride = "") {
 
 function updatePriceUI() {
   const t = I18N[state.lang] || I18N.en;
-  document.getElementById("singlePrice").textContent = "$" + Math.round(state.singleCents / 100);
-  document.getElementById("agencyPrice").textContent = "$" + Math.round(state.agencyCents / 100);
+  const sUsd = Math.round(state.singleCents / 100);
+  const aUsd = Math.round(state.agencyCents / 100);
+  document.getElementById("singlePrice").textContent = "$" + sUsd;
+  document.getElementById("agencyPrice").textContent = "$" + aUsd;
   const cents = state.selectedTier === "agency_5" ? state.agencyCents : state.singleCents;
+  const usd = Math.round(cents / 100);
+  const regNote = state.selectedTier === "single" && usd < 19 ? " (Reg. $19)" : "";
   document.getElementById("checkoutBtn").textContent =
-    (state.selectedTier === "agency_5" ? t.pro : t.cta) + ` ($${Math.round(cents/100)})`;
+    (state.selectedTier === "agency_5" ? t.pro : t.cta) + ` — $${usd}${regNote}`;
   const tn = document.getElementById("payTrustNote");
   if (tn) tn.textContent = t.trust;
 }
@@ -481,6 +491,9 @@ document.querySelectorAll(".tier-card").forEach(card => {
   });
 });
 
+document.getElementById("scanUrl").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); document.getElementById("scanBtn").click(); }
+});
 document.getElementById("scanBtn").addEventListener("click", async () => {
   const url = document.getElementById("scanUrl").value.trim();
   if (!url || !API_BASE) return;
@@ -549,7 +562,8 @@ async function bootstrapBackend(explicitAngle = "") {
     if (!cfg.api_base) return;
     API_BASE = cfg.api_base.replace(/\/$/, "");
     const sidParam = state.sessionId && state.sessionId.startsWith("ses_") ? "&session_id=" + encodeURIComponent(state.sessionId) : "";
-    const bUrl = API_BASE + "/api/bootstrap?src=gh_pages" + sidParam + (explicitAngle ? "&angle=" + explicitAngle : (qs.get("angle") ? "&angle=" + qs.get("angle") : "")) + (qs.get("ref") ? "&ref=" + encodeURIComponent(qs.get("ref")) : "");
+    const targetAngle = explicitAngle || state.angle || "vibe";
+    const bUrl = API_BASE + "/api/bootstrap?src=gh_pages&angle=" + encodeURIComponent(targetAngle) + sidParam + (qs.get("ref") ? "&ref=" + encodeURIComponent(qs.get("ref")) : "");
     const bRes = await fetch(bUrl);
     const b = await bRes.json();
     if (b.ok) {
@@ -557,7 +571,6 @@ async function bootstrapBackend(explicitAngle = "") {
       state.sessionId = b.session_id;
       state.singleCents = b.pricing.price_cents;
       state.agencyCents = b.agency_pricing.price_cents;
-      if (!explicitAngle && !qs.get("angle")) applyAngle(b.angle);
       if (b.pricing.escalator_active) {
         document.getElementById("launchPill").textContent = `Founding Buyer #${b.pricing.sale_number}: $${Math.round(state.singleCents/100)} (Next buyer pays $${Math.round(b.pricing.next_price_cents/100)} · Regular $${Math.round(b.pricing.base_price_cents/100)})`;
       } else if (b.launch_remaining > 0) {
