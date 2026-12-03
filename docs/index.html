@@ -381,10 +381,14 @@
       </div>
 
       <button id="checkoutBtn" type="button" class="cta-main">Unlock 17-File Commercial ZIP — $1 (Reg. $19)</button>
+      <div class="trust-note" style="margin-top:6px;color:var(--ink);font-weight:600;">No account · No subscription · 1-tap Apple Pay / Card → instant .zip</div>
       <button id="secondaryBtn" type="button" class="cta-sec">Copy 1-Line Live 24h Trial Script</button>
 
       <div class="manifest">
-        <strong>Instant ZIP includes 17 production files:</strong><br/>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <strong>Instant ZIP includes 17 production files:</strong>
+          <button type="button" id="inspectFilesLink" style="border:none;background:none;padding:0;color:var(--accent);font:600 0.72rem 'IBM Plex Mono',monospace;cursor:pointer;text-decoration:underline;">Inspect code →</button>
+        </div>
         ✓ Compiled <code>display.woff2</code> + <code>display.ttf</code> + <code>OFL.txt</code><br/>
         ✓ Drop-in <code>shadcn-theme.css</code> + <code>next-font-setup.tsx</code><br/>
         ✓ <code>DESIGN.md</code> + Tailwind v3/v4 OKLCH + Cursor <code>.mdc</code><br/>
@@ -872,6 +876,13 @@ document.querySelectorAll("#mockTabs .vtab").forEach(tab => tab.addEventListener
   tab.classList.add("active");
   renderStage();
 }));
+
+document.getElementById("inspectFilesLink").addEventListener("click", () => {
+  markFirst("inspect_files", "shadcn");
+  const tab = document.querySelector('#mockTabs .vtab[data-mockup="shadcn"]');
+  if (tab) tab.click();
+  document.getElementById("previewStage").scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
 
 document.querySelectorAll(".tier").forEach(card => {
   card.addEventListener("mouseenter", () => track("price_tier_hovered", { tag: card.dataset.tier }));
