@@ -65,7 +65,40 @@
   .preview-stage { border-radius:10px; border:1px solid var(--border); overflow:hidden; min-height:430px; transition:background 0.2s,color 0.2s; }
   .stage-inner { padding:32px 28px; }
   .editable-hero { outline:none; border-bottom:1px dashed rgba(128,128,128,0.38); display:inline-block; }
-  .slop-banner { margin:8px 0 10px; padding:11px 13px; border-radius:8px; background:#18181B; color:#FAFAFA; font-size:0.85rem; }
+  .slop-banner { margin:12px 0 0; padding:14px 16px; border-radius:9px; background:#111114; color:#FAFAFA; font-size:0.86rem; border:1px solid rgba(255,255,255,0.1); }
+  .roast-hero {
+    background:linear-gradient(135deg,#111114 0%,#1F1B18 100%); color:#FAF8F5;
+    border-radius:12px; padding:18px 20px; margin:0 0 20px; border:1px solid rgba(17,17,17,0.18);
+    box-shadow:0 8px 28px rgba(17,17,17,0.08);
+  }
+  .roast-hero-top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .roast-hero-title { font-family:'Fraunces',serif; font-size:1.15rem; font-weight:700; }
+  .roast-chips { display:flex; gap:6px; flex-wrap:wrap; align-items:center; font-size:0.75rem; color:#D6D3D1; }
+  .roast-chip {
+    padding:3px 9px; border-radius:999px; border:1px solid rgba(255,255,255,0.22);
+    background:rgba(255,255,255,0.08); color:#FAF8F5; cursor:pointer; font:600 0.74rem inherit;
+  }
+  .roast-chip:hover { background:#C2410C; border-color:#C2410C; }
+  .roast-form { display:flex; gap:8px; flex-wrap:wrap; }
+  .roast-form input {
+    flex:1; min-width:220px; padding:11px 14px; border-radius:8px;
+    border:1px solid rgba(255,255,255,0.2); background:#FFFFFF; color:#111111; font:500 0.94rem inherit;
+  }
+  .roast-btn {
+    padding:11px 18px; border:none; border-radius:8px; background:#EA580C; color:#FFFFFF;
+    font:700 0.92rem inherit; cursor:pointer; white-space:nowrap;
+  }
+  .roast-btn:hover { filter:brightness(1.08); }
+  .score-meter { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
+  .score-num { font-family:'Fraunces',serif; font-size:1.75rem; font-weight:800; line-height:1; }
+  .score-bar-track { flex:1; min-width:140px; height:8px; border-radius:999px; background:rgba(255,255,255,0.14); overflow:hidden; }
+  .score-bar-fill { height:100%; border-radius:999px; transition:width 0.35s ease; }
+  .roast-share-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .roast-mini-btn {
+    padding:5px 10px; border-radius:6px; border:1px solid rgba(255,255,255,0.24);
+    background:rgba(255,255,255,0.08); color:#FAF8F5; font:600 0.75rem inherit; cursor:pointer;
+  }
+  .roast-mini-btn:hover { background:rgba(255,255,255,0.18); }
   .hidden { display:none !important; }
   .swatch-row { display:flex; gap:8px; margin-top:14px; }
   .swatch { width:26px; height:26px; border-radius:6px; border:1px solid rgba(0,0,0,0.2); }
@@ -106,14 +139,25 @@
   <h1 id="heroTitle">Kill the Inter AI-Slop Look in 10 Seconds</h1>
   <p class="sub" id="heroSub">Tune a real SIL OFL 1.1 variable display font live, scan your URL's AI-Slop Score, and export a self-hosted ZIP with compiled WOFF2/TTF + DESIGN.md + dual Tailwind v3/v4 OKLCH tokens + bespoke SVG wordmark.</p>
 
+  <section class="roast-hero" id="scanRow">
+    <div class="roast-hero-top">
+      <div class="roast-hero-title">Free Instant AI-Slop URL Roaster (0–100)</div>
+      <div class="roast-chips">
+        <span>Try live:</span>
+        <button type="button" class="roast-chip" data-sample="vercel.com">vercel.com</button>
+        <button type="button" class="roast-chip" data-sample="linear.app">linear.app</button>
+        <button type="button" class="roast-chip" data-sample="stripe.com">stripe.com</button>
+      </div>
+    </div>
+    <div class="roast-form">
+      <input id="scanUrl" type="text" placeholder="Paste YOUR website URL (e.g. yourapp.com) — see your AI-Slop Score + instant redesign..."/>
+      <button id="scanBtn" type="button" class="roast-btn">Roast My Site →</button>
+    </div>
+    <div id="slopBanner" class="slop-banner hidden"></div>
+  </section>
+
   <div class="grid">
     <section class="panel">
-      <div class="row" id="scanRow">
-        <input id="scanUrl" type="text" placeholder="Optional: paste your live URL for AI-Slop Score (0–100)..."/>
-        <button id="scanBtn" type="button" class="btn-secondary">Scan URL</button>
-      </div>
-      <div id="slopBanner" class="slop-banner hidden"></div>
-
       <label class="lbl" id="brandLbl" for="brandName">Brand / App Name</label>
       <input id="brandName" type="text" value="VerveOps" maxlength="48"/>
 
@@ -491,28 +535,56 @@ document.querySelectorAll(".tier-card").forEach(card => {
   });
 });
 
-document.getElementById("scanUrl").addEventListener("keydown", (e) => {
-  if (e.key === "Enter") { e.preventDefault(); document.getElementById("scanBtn").click(); }
-});
-document.getElementById("scanBtn").addEventListener("click", async () => {
-  const url = document.getElementById("scanUrl").value.trim();
+async function runUrlRoast(rawUrl) {
+  const url = (rawUrl || document.getElementById("scanUrl").value || "").trim();
   if (!url || !API_BASE) return;
+  document.getElementById("scanUrl").value = url;
   markFirst("scanBtn", "url_scan");
   track("url_scanned", { tag: "url_audit" });
   const b = document.getElementById("slopBanner");
-  b.classList.remove("hidden"); b.textContent = "Scanning public typography & palette tokens...";
+  b.classList.remove("hidden"); b.textContent = "Scanning public typography, palette & template tells...";
   try {
     const res = await fetch(API_BASE + "/api/scan-slop", {
       method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ url })
     });
     const d = await res.json();
     if (!d.ok) { b.textContent = d.error || "Unable to scan URL"; return; }
-    document.getElementById("brandName").value = d.detected_title || d.domain;
-    b.innerHTML = `<strong>AI-Slop Score: ${d.slop_score}/100</strong> → Projected after kit: <strong>${d.projected_after_score}/100</strong><br/>` +
-      (d.signals||[]).map(s => `• ${s.label}`).join("<br/>");
+    const brandGuess = (d.detected_title || d.domain || "Your App").split(/[|\-–—:]/)[0].trim().slice(0, 36) || d.domain;
+    document.getElementById("brandName").value = brandGuess;
+    const col = d.slop_score <= 30 ? "#22C55E" : (d.slop_score <= 55 ? "#F59E0B" : "#EF4444");
+    const grade = d.slop_score <= 30 ? "Crisp" : (d.slop_score <= 55 ? "Generic" : "AI-Slop Alert");
+    const shareUrl = `https://buckrosen.github.io/antislop-kit/?scan=${encodeURIComponent(d.domain)}`;
+    const badgeMd = `[![AI-Slop Score](${API_BASE}/api/badge?url=${encodeURIComponent(d.domain)})](${shareUrl})`;
+    b.innerHTML = `<div class="score-meter">
+        <div class="score-num" style="color:${col}">${d.slop_score}/100</div>
+        <div style="font-size:0.82rem;"><strong>${d.domain}</strong> · ${grade}<br/><span style="color:#A8A29E;">Projected after kit: <strong style="color:#4ADE80;">${d.projected_after_score}/100</strong></span></div>
+        <div class="score-bar-track"><div class="score-bar-fill" style="width:${d.slop_score}%;background:${col};"></div></div>
+      </div>` +
+      (d.signals||[]).map(s => `• ${s.label}`).join("<br/>") +
+      `<div class="roast-share-row">
+        <button type="button" class="roast-mini-btn" id="copyRoastLink">Copy Shareable Roast Link</button>
+        <button type="button" class="roast-mini-btn" id="copyRoastBadge">Copy Live README Badge</button>
+        <button type="button" class="roast-mini-btn" id="compareInterBtn" style="background:#EA580C;border-color:#EA580C;">Fix ${brandGuess} Below →</button>
+      </div>`;
+    document.getElementById("copyRoastLink").onclick = () => {
+      navigator.clipboard?.writeText(`My site ${d.domain} scored ${d.slop_score}/100 on the AI-Slop Scanner: ${shareUrl}`).catch(()=>{});
+      document.getElementById("copyRoastLink").textContent = "Copied share text!";
+    };
+    document.getElementById("copyRoastBadge").onclick = () => {
+      navigator.clipboard?.writeText(badgeMd).catch(()=>{});
+      document.getElementById("copyRoastBadge").textContent = "Copied README Markdown!";
+    };
+    document.getElementById("compareInterBtn").onclick = () => {
+      document.getElementById("checkoutBtn").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
     state.recipe = currentRecipeLocal(); renderStage();
   } catch (e) { b.textContent = "Live scanner reconnecting — try again in a moment."; }
+}
+document.getElementById("scanUrl").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); runUrlRoast(); }
 });
+document.getElementById("scanBtn").addEventListener("click", () => runUrlRoast());
+document.querySelectorAll(".roast-chip").forEach(ch => ch.addEventListener("click", () => runUrlRoast(ch.dataset.sample)));
 
 document.getElementById("checkoutBtn").addEventListener("click", async () => {
   const note = document.getElementById("actionNote");
@@ -581,6 +653,7 @@ async function bootstrapBackend(explicitAngle = "") {
       document.getElementById("enginePill").textContent = "Live SIL OFL 1.1 Compiler Online";
       applyLang(state.lang);
       track("page_load", { tag: state.angle });
+      if (qs.get("scan")) runUrlRoast(qs.get("scan"));
     }
   } catch (e) {
     document.getElementById("enginePill").textContent = "Preview Mode (Free GitHub Presets Available)";
