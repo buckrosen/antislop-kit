@@ -1,13 +1,20 @@
-# Anti-Slop Kit — `DESIGN.md`, OKLCH Tokens & SIL OFL 1.1 Type Systems for AI-Built Apps
+# Anti-Slop Kit — `DESIGN.md`, OKLCH Tokens, MCP Server & SIL OFL 1.1 Type Systems
 
-**Live Interactive Compiler & AI-Slop URL Scanner:** **[https://buckrosen.github.io/antislop-kit/](https://buckrosen.github.io/antislop-kit/)**
+<p align="center">
+  <a href="https://buckrosen.github.io/antislop-kit/">
+    <img src="docs/before-after-banner.svg" alt="Before Inter AI-Slop vs After Anti-Slop Studio" width="100%"/>
+  </a>
+</p>
+
+**Live Interactive Studio & AI-Slop URL Scanner:** **[https://buckrosen.github.io/antislop-kit/](https://buckrosen.github.io/antislop-kit/)** *(8 languages · 12 global SIL OFL 1.1 masters · Founding Buyer #1 starts at **\$1**)*
 
 Most apps generated with Cursor, Claude Code, Antigravity, Lovable, Bolt, and v0 ship with the exact same visual tell: `Inter` + neutral gray + purple-indigo gradient.
 
 This repository gives you:
-1. **8 Free Open-Source Anti-Slop Design Systems (`presets/`, MIT License)** — ready-to-drop `DESIGN.md`, `.cursor/rules/*.mdc`, `tokens.css`, dual **Tailwind v3 + v4 `@theme` OKLCH tokens**, and curated non-`Inter` display/body font pairings.
-2. **Drop-In Agent Skill (`skill/SKILL.md`)** — works in Cursor, Claude Code, Antigravity, Codex, Lovable, and v0.
-3. **Live Custom Identity Compiler ([Launch Studio →](https://buckrosen.github.io/antislop-kit/))** — enter your brand name or paste any public URL to scan its **AI-Slop Score (0–100)**, tune real variable font axes live, and export a self-hosted commercial `.zip` bundle (**custom-instantiated SIL OFL 1.1 `.woff2` + `.ttf`**, `OFL.txt`, personalized **SVG wordmark & favicon**, **OG social card**, `DESIGN.md`, dual Tailwind configs, Wedding 300-DPI bleed suites + animated MP4s, or POD cut-ready SVG badge kits).
+1. **8 Free Open-Source 9-Section `DESIGN.md` Systems (`presets/`, MIT License)** — ready-to-drop `DESIGN.md`, `.cursor/rules/*.mdc`, `tokens.css`, dual **Tailwind v3 + v4 `@theme` OKLCH tokens**, and curated non-`Inter` display/body font pairings.
+2. **Zero-Dependency Local MCP Server (`mcp_server.py`)** — wire directly into Cursor, Claude Desktop, Claude Code, Antigravity, or Codex (`list_anti_slop_presets`, `get_preset_files`, `scan_ai_slop_score`, `mint_custom_identity_kit`).
+3. **Drop-In Agent Skill (`skill/SKILL.md`)** — portable across every coding agent.
+4. **Live Custom Identity Compiler ([Launch Studio →](https://buckrosen.github.io/antislop-kit/))** — tune 12 global SIL OFL 1.1 variable masters (Latin, Cyrillic, Arabic, Hindi, Japanese, Korean), scan your URL's **AI-Slop Score (0–100)**, and export a self-hosted commercial `.zip` bundle (`.woff2` + `.ttf` + `OFL.txt`, SVG wordmark & favicon, OG card, `DESIGN.md`, dual Tailwind configs, US `5×7"` & ISO `A5` Wedding Suites + animated MP4s, or POD cut-ready SVG badge kits).
 
 ---
 
@@ -26,20 +33,32 @@ This repository gives you:
 
 ---
 
-## Quick Start (30 Seconds)
+## Quick Start (Presets OR Local MCP Server)
 
 ```bash
-# Copy any preset's DESIGN.md + Cursor rule + tokens into your project
+# Option A: Drop any free MIT preset straight into your project
 git clone https://github.com/buckrosen/antislop-kit.git
 cp antislop-kit/presets/swiss-editorial-fintech/DESIGN.md ./DESIGN.md
 cp antislop-kit/presets/swiss-editorial-fintech/tokens.css ./src/tokens.css
 ```
 
-Want a **personalized bundle** with your brand's compiled `.woff2`/`.ttf` (12 global SIL OFL 1.1 masters: Latin, Cyrillic, Arabic, Hindi, Japanese, Korean), SVG wordmark, favicon, OG card, ISO A5 + US 5×7 print suites, and live AI-Slop audit?
+```json
+// Option B: Add zero-dependency MCP Server to Cursor / Claude Desktop / Codex
+{
+  "mcpServers": {
+    "antislop-kit": {
+      "command": "python3",
+      "args": ["/path/to/antislop-kit/mcp_server.py"]
+    }
+  }
+}
+```
+
+Want a **personalized bundle** with your brand's compiled `.woff2`/`.ttf` (12 global SIL OFL 1.1 masters), SVG wordmark, favicon, OG card, ISO A5 + US 5×7 print suites, and live AI-Slop audit?
 → **[Open the Live Studio (https://buckrosen.github.io/antislop-kit/)](https://buckrosen.github.io/antislop-kit/)** *(Transparent Founding Escalator: **\$1** for Buyer #1, stepping up **+\$1** per real sale until \$19 regular)*.
 
 ---
 
 ## Honest Provenance & Licensing
-* All code, CSS tokens, Tailwind configs, `DESIGN.md` rulebooks, and generated SVG brand assets are **MIT / Commercial-safe**.
+* All code, CSS tokens, Tailwind configs, `DESIGN.md` rulebooks, MCP server, and generated SVG brand assets are **MIT / Commercial-safe**.
 * Bundled display font binaries are custom-instantiated derivatives of open-source **SIL OFL 1.1** variable masters (Reserved Font Names stripped, verbatim `OFL.txt` and author copyright bundled). We never claim fonts were drawn from scratch by AI and never sell naked OFL font files standalone.
