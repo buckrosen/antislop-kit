@@ -3,7 +3,7 @@
   "name": "io.github.buckrosen/antislop-kit",
   "title": "Anti-Slop Kit \u2014 SIL OFL Fonts & DESIGN.md Compiler",
   "description": "Scan URLs for AI-slop, load free DESIGN.md presets, and mint custom SIL OFL WOFF2 font kits.",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "websiteUrl": "https://buckrosen.github.io/antislop-kit/",
   "repository": {
     "url": "https://github.com/buckrosen/antislop-kit",
@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://declined-collective-supplement-oriented.trycloudflare.com/mcp"
+      "url": "https://core-diamonds-repairs-davidson.trycloudflare.com/mcp"
     }
   ]
 }
