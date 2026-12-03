@@ -548,7 +548,8 @@ async function bootstrapBackend(explicitAngle = "") {
     const cfg = await cfgRes.json();
     if (!cfg.api_base) return;
     API_BASE = cfg.api_base.replace(/\/$/, "");
-    const bUrl = API_BASE + "/api/bootstrap?src=gh_pages" + (explicitAngle ? "&angle=" + explicitAngle : (qs.get("angle") ? "&angle=" + qs.get("angle") : "")) + (qs.get("ref") ? "&ref=" + encodeURIComponent(qs.get("ref")) : "");
+    const sidParam = state.sessionId && state.sessionId.startsWith("ses_") ? "&session_id=" + encodeURIComponent(state.sessionId) : "";
+    const bUrl = API_BASE + "/api/bootstrap?src=gh_pages" + sidParam + (explicitAngle ? "&angle=" + explicitAngle : (qs.get("angle") ? "&angle=" + qs.get("angle") : "")) + (qs.get("ref") ? "&ref=" + encodeURIComponent(qs.get("ref")) : "");
     const bRes = await fetch(bUrl);
     const b = await bRes.json();
     if (b.ok) {
