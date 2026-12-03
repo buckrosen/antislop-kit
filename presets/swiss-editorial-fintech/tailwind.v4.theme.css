@@ -1,0 +1,15 @@
+/* Tailwind CSS v4 @theme block */
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Swiss Display", sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-canvas: oklch(0.980 0.005 78.3);
+  --color-surface: oklch(1.000 0.000 89.9);
+  --color-ink: oklch(0.210 0.032 264.7);
+  --color-accent: oklch(0.553 0.174 38.4);
+  --color-muted: oklch(0.444 0.010 73.6);
+  --radius-brand: 6px;
+}

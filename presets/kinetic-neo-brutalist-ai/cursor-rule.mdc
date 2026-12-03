@@ -1,0 +1,10 @@
+---
+description: Enforce Kinetic Neo-Brutalist AI bespoke visual design system (no Inter/generic defaults)
+globs: **/*.{tsx,jsx,css,html,vue,svelte}
+alwaysApply: true
+---
+
+Always import `tokens.css` and follow `DESIGN.md` for `Kinetic Neo-Brutalist AI`.
+- Display headings: `font-display` (Kinetic Display), tracking `-0.04em`.
+- Palette: canvas `#111111`, surface `#1C1C1C`, ink `#F7F7F2`, accent `#D9F99D`.
+- Never introduce default Inter, Roboto, or generic indigo gradients.

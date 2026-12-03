@@ -1,0 +1,38 @@
+/* Identity & Type Tokens compiled by Foundry Engine (https://reasons-necklace-hear-birthday.trycloudflare.com/remix/swiss-editorial-fintech)
+ * Display Master: Bricolage Grotesque (Expressive Neo-Grotesk) (SIL OFL 1.1) | Custom Family: Swiss Display
+ */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=DM+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --font-display: 'Bricolage Grotesque', 'Swiss Display', sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-display-weight: 750;
+  --font-display-tracking: -0.035em;
+  --font-display-variations: "wght" 750, "wdth" 92, "opsz" 72;
+
+  --color-bg: oklch(0.980 0.005 78.3);
+  --color-surface: oklch(1.000 0.000 89.9);
+  --color-fg: oklch(0.210 0.032 264.7);
+  --color-accent: oklch(0.553 0.174 38.4);
+  --color-muted: oklch(0.444 0.010 73.6);
+  --radius-base: 6px;
+
+  --text-hero: clamp(2.5rem, 5.5vw, 4.75rem);
+  --text-h2: clamp(1.75rem, 3.2vw, 2.75rem);
+  --text-body: clamp(1rem, 1.1vw, 1.125rem);
+}
+
+h1, h2, .font-display {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-variation-settings: var(--font-display-variations);
+  letter-spacing: var(--font-display-tracking);
+  line-height: 1.05;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-fg);
+}

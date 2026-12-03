@@ -1,0 +1,38 @@
+/* Identity & Type Tokens compiled by Foundry Engine (https://reasons-necklace-hear-birthday.trycloudflare.com/remix/retro-creator-merch)
+ * Display Master: Fraunces (Optical Soft Serif) (SIL OFL 1.1) | Custom Family: 70s Display
+ */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,300..900;1,9..144,0..100,0..1,400..800&family=Work+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --font-display: 'Fraunces', '70s Display', serif;
+  --font-body: 'Work Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+  --font-display-weight: 860;
+  --font-display-tracking: -0.03em;
+  --font-display-variations: "wght" 860, "opsz" 110, "SOFT" 100, "WONK" 1;
+
+  --color-bg: oklch(0.975 0.019 83.1);
+  --color-surface: oklch(0.924 0.047 83.9);
+  --color-fg: oklch(0.240 0.030 50.2);
+  --color-accent: oklch(0.553 0.174 38.4);
+  --color-muted: oklch(0.497 0.057 55.1);
+  --radius-base: 18px;
+
+  --text-hero: clamp(2.5rem, 5.5vw, 4.75rem);
+  --text-h2: clamp(1.75rem, 3.2vw, 2.75rem);
+  --text-body: clamp(1rem, 1.1vw, 1.125rem);
+}
+
+h1, h2, .font-display {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-variation-settings: var(--font-display-variations);
+  letter-spacing: var(--font-display-tracking);
+  line-height: 1.05;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-fg);
+}

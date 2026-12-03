@@ -1,0 +1,38 @@
+/* Identity & Type Tokens compiled by Foundry Engine (https://reasons-necklace-hear-birthday.trycloudflare.com/remix/editorial-wedding-gazette)
+ * Display Master: Playfair Display (Classic Editorial & Invitation) (SIL OFL 1.1) | Custom Family: Editorial Display
+ */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,opsz,wght@0,5..1200,400..900;1,5..1200,400..800&family=Lora:wght@400;500;600&display=swap');
+
+:root {
+  --font-display: 'Playfair Display', 'Editorial Display', serif;
+  --font-body: 'Lora', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-display-weight: 700;
+  --font-display-tracking: 0.01em;
+  --font-display-variations: "wght" 700, "opsz" 72;
+
+  --color-bg: oklch(0.979 0.007 88.6);
+  --color-surface: oklch(0.948 0.013 82.4);
+  --color-fg: oklch(0.202 0.004 48.5);
+  --color-accent: oklch(0.450 0.047 51.5);
+  --color-muted: oklch(0.459 0.015 63.7);
+  --radius-base: 0px;
+
+  --text-hero: clamp(2.5rem, 5.5vw, 4.75rem);
+  --text-h2: clamp(1.75rem, 3.2vw, 2.75rem);
+  --text-body: clamp(1rem, 1.1vw, 1.125rem);
+}
+
+h1, h2, .font-display {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-variation-settings: var(--font-display-variations);
+  letter-spacing: var(--font-display-tracking);
+  line-height: 1.05;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-fg);
+}

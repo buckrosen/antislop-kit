@@ -1,0 +1,15 @@
+/* Tailwind CSS v4 @theme block */
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --font-display: "Recursive", "Obsidian Display", monospace;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-canvas: oklch(0.162 0.008 248.3);
+  --color-surface: oklch(0.211 0.017 252.5);
+  --color-ink: oklch(0.968 0.007 247.9);
+  --color-accent: oklch(0.696 0.149 162.5);
+  --color-muted: oklch(0.711 0.035 256.8);
+  --radius-brand: 4px;
+}

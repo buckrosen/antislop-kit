@@ -1,0 +1,38 @@
+/* Identity & Type Tokens compiled by Foundry Engine (https://reasons-necklace-hear-birthday.trycloudflare.com/remix/obsidian-terminal-saas)
+ * Display Master: Recursive (Variable Linear/Casual Mono-Sans) (SIL OFL 1.1) | Custom Family: Obsidian Display
+ */
+@import url('https://fonts.googleapis.com/css2?family=Recursive:CASL,CRSV,MONO,slnt,wght@0..1,0..1,0..1,-15..0,300..900&family=Instrument+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --font-display: 'Recursive', 'Obsidian Display', monospace;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-display-weight: 760;
+  --font-display-tracking: -0.03em;
+  --font-display-variations: "wght" 760, "CASL" 0.15, "MONO" 0.85, "slnt" -4;
+
+  --color-bg: oklch(0.162 0.008 248.3);
+  --color-surface: oklch(0.211 0.017 252.5);
+  --color-fg: oklch(0.968 0.007 247.9);
+  --color-accent: oklch(0.696 0.149 162.5);
+  --color-muted: oklch(0.711 0.035 256.8);
+  --radius-base: 4px;
+
+  --text-hero: clamp(2.5rem, 5.5vw, 4.75rem);
+  --text-h2: clamp(1.75rem, 3.2vw, 2.75rem);
+  --text-body: clamp(1rem, 1.1vw, 1.125rem);
+}
+
+h1, h2, .font-display {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-variation-settings: var(--font-display-variations);
+  letter-spacing: var(--font-display-tracking);
+  line-height: 1.05;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-fg);
+}

@@ -1,0 +1,15 @@
+/* Tailwind CSS v4 @theme block */
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --font-display: "Syne", "Kinetic Display", sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --color-canvas: oklch(0.178 0.000 89.9);
+  --color-surface: oklch(0.226 0.000 89.9);
+  --color-ink: oklch(0.975 0.007 106.5);
+  --color-accent: oklch(0.938 0.122 124.3);
+  --color-muted: oklch(0.715 0.000 89.9);
+  --radius-brand: 2px;
+}

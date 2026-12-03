@@ -1,0 +1,38 @@
+/* Identity & Type Tokens compiled by Foundry Engine (https://reasons-necklace-hear-birthday.trycloudflare.com/remix/kinetic-neo-brutalist-ai)
+ * Display Master: Syne (Avant-Garde Wide Display) (SIL OFL 1.1) | Custom Family: Kinetic Display
+ */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Manrope:wght@400;500;600&display=swap');
+
+:root {
+  --font-display: 'Syne', 'Kinetic Display', sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+  --font-display-weight: 800;
+  --font-display-tracking: -0.04em;
+  --font-display-variations: "wght" 800;
+
+  --color-bg: oklch(0.178 0.000 89.9);
+  --color-surface: oklch(0.226 0.000 89.9);
+  --color-fg: oklch(0.975 0.007 106.5);
+  --color-accent: oklch(0.938 0.122 124.3);
+  --color-muted: oklch(0.715 0.000 89.9);
+  --radius-base: 2px;
+
+  --text-hero: clamp(2.5rem, 5.5vw, 4.75rem);
+  --text-h2: clamp(1.75rem, 3.2vw, 2.75rem);
+  --text-body: clamp(1rem, 1.1vw, 1.125rem);
+}
+
+h1, h2, .font-display {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-variation-settings: var(--font-display-variations);
+  letter-spacing: var(--font-display-tracking);
+  line-height: 1.05;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-fg);
+}

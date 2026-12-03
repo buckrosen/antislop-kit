@@ -1,0 +1,15 @@
+/* Tailwind CSS v4 @theme block */
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --font-display: "Cormorant Garamond", "Editorial Display", serif;
+  --font-sans: "Jost", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-canvas: oklch(0.974 0.006 75.4);
+  --color-surface: oklch(0.937 0.013 75.4);
+  --color-ink: oklch(0.216 0.006 56.0);
+  --color-accent: oklch(0.408 0.116 38.2);
+  --color-muted: oklch(0.553 0.012 58.1);
+  --radius-brand: 2px;
+}

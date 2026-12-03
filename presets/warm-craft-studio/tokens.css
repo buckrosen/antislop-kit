@@ -1,0 +1,38 @@
+/* Identity & Type Tokens compiled by Foundry Engine (https://reasons-necklace-hear-birthday.trycloudflare.com/remix/warm-craft-studio)
+ * Display Master: Fraunces (Optical Soft Serif) (SIL OFL 1.1) | Custom Family: Warm Display
+ */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,300..900;1,9..144,0..100,0..1,400..800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --font-display: 'Fraunces', 'Warm Display', serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display-weight: 700;
+  --font-display-tracking: -0.025em;
+  --font-display-variations: "wght" 700, "opsz" 96, "SOFT" 80, "WONK" 1;
+
+  --color-bg: oklch(0.977 0.010 81.8);
+  --color-surface: oklch(0.943 0.021 81.8);
+  --color-fg: oklch(0.218 0.011 60.8);
+  --color-accent: oklch(0.470 0.143 37.3);
+  --color-muted: oklch(0.491 0.024 62.5);
+  --radius-base: 14px;
+
+  --text-hero: clamp(2.5rem, 5.5vw, 4.75rem);
+  --text-h2: clamp(1.75rem, 3.2vw, 2.75rem);
+  --text-body: clamp(1rem, 1.1vw, 1.125rem);
+}
+
+h1, h2, .font-display {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-variation-settings: var(--font-display-variations);
+  letter-spacing: var(--font-display-tracking);
+  line-height: 1.05;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-fg);
+}

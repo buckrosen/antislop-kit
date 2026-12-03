@@ -1,0 +1,15 @@
+/* Tailwind CSS v4 @theme block */
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --font-display: "Newsreader", "Minimalist Display", serif;
+  --font-sans: "Source Sans 3", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-canvas: oklch(0.976 0.004 91.4);
+  --color-surface: oklch(0.944 0.009 84.6);
+  --color-ink: oklch(0.210 0.006 285.9);
+  --color-accent: oklch(0.488 0.217 264.4);
+  --color-muted: oklch(0.442 0.015 285.8);
+  --radius-brand: 8px;
+}

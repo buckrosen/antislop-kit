@@ -1,0 +1,10 @@
+---
+description: Enforce Warm Craft Studio bespoke visual design system (no Inter/generic defaults)
+globs: **/*.{tsx,jsx,css,html,vue,svelte}
+alwaysApply: true
+---
+
+Always import `tokens.css` and follow `DESIGN.md` for `Warm Craft Studio`.
+- Display headings: `font-display` (Warm Display), tracking `-0.025em`.
+- Palette: canvas `#FBF7F0`, surface `#F3EBDD`, ink `#1E1915`, accent `#9A3412`.
+- Never introduce default Inter, Roboto, or generic indigo gradients.

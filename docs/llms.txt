@@ -1,0 +1,11 @@
+# Anti-Slop Kit & Foundry Engine
+> Free MIT DESIGN.md + Tailwind v3/v4 OKLCH presets + Live Custom SIL OFL 1.1 Visual Identity Compiler.
+
+- Live Studio: https://buckrosen.github.io/antislop-kit/
+- Free Presets Repo: https://github.com/buckrosen/antislop-kit
+- Agent Skill: https://raw.githubusercontent.com/buckrosen/antislop-kit/main/skill/SKILL.md
+- Live API Origin Config: https://buckrosen.github.io/antislop-kit/api-origin.json
+- Endpoints on live api_base:
+  - POST /api/agent/mint {"angle":"vibe|brand|wedding|creator","brand_name":"...","vibe":"..."}
+  - GET /v1/trial/<slug>.css
+  - GET /t/<slug>.js

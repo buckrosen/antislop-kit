@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Anti-Slop Kit — Custom SIL OFL Display Fonts, DESIGN.md &amp; Visual Identity Compiler</title>
+<meta name="description" content="Kill the generic Inter AI-slop look in 10 seconds. Scan your URL's AI-Slop Score, tune real variable display fonts live, and export self-hosted WOFF2/TTF + DESIGN.md + Tailwind v3/v4 OKLCH tokens + SVG wordmark."/>
+<meta property="og:title" content="Anti-Slop Kit — Kill the Inter AI-Slop Look in 10 Seconds"/>
+<meta property="og:description" content="Custom-tuned SIL OFL 1.1 Display WOFF2/TTF + DESIGN.md + Tailwind v3/v4 OKLCH tokens + SVG Wordmark, Wedding Print Suites &amp; POD Kits."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,300..900;1,9..144,0..100,0..1,400..800&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Syne:wght@400..800&family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..700&family=Recursive:CASL,CRSV,MONO,slnt,wght@0..1,0..1,0..1,-15..0,300..900&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=Archivo:wdth,wght@62.5..125,400..900&family=Playfair+Display:ital,opsz,wght@0,5..1200,400..900;1,5..1200,400..800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:#FAF8F5; --surface:#FFFFFF; --ink:#111111; --muted:#57534E;
+    --accent:#C2410C; --border:rgba(17,17,17,0.12); --radius:10px;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'DM Sans',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  .topbar {
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    padding:14px 24px; border-bottom:1px solid var(--border); background:var(--surface);
+    position:sticky; top:0; z-index:20;
+  }
+  .logo { font-family:'Fraunces',serif; font-weight:800; font-size:1.18rem; letter-spacing:-0.02em; text-decoration:none; color:var(--ink); }
+  .nav-tabs { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .nav-tab {
+    padding:6px 12px; border-radius:999px; font-size:0.84rem; cursor:pointer;
+    background:transparent; color:var(--muted); border:1px solid transparent; font-weight:600; font-family:inherit;
+  }
+  .nav-tab.active { background:var(--ink); color:#fff; }
+  .nav-tab:hover:not(.active) { border-color:var(--border); color:var(--ink); }
+  .gh-link { font-size:0.82rem; color:var(--muted); text-decoration:none; padding:6px 10px; border:1px solid var(--border); border-radius:999px; }
+  .wrap { max-width:1200px; margin:0 auto; padding:26px 20px 64px; }
+  .badges { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .pill { font-size:0.78rem; padding:4px 11px; border-radius:999px; font-weight:600; }
+  .pill-ofl { background:#EEF2FF; color:#1E3A8A; }
+  .pill-launch { background:#FEF3C7; color:#92400E; }
+  .pill-live { background:#ECFDF5; color:#065F46; }
+  h1 { font-family:'Fraunces',serif; font-size:clamp(2rem,4.3vw,3.35rem); line-height:1.04; letter-spacing:-0.03em; margin:0 0 10px; }
+  .sub { font-size:1.05rem; color:var(--muted); max-width:780px; margin:0 0 22px; }
+  .grid { display:grid; grid-template-columns:430px 1fr; gap:22px; align-items:start; }
+  @media (max-width:940px) { .grid { grid-template-columns:1fr; } }
+  .panel { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px; box-shadow:0 2px 16px rgba(0,0,0,0.03); }
+  label.lbl { display:block; font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin:12px 0 6px; }
+  input[type="text"] { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font:inherit; }
+  .row { display:flex; gap:8px; margin-bottom:10px; }
+  .presets { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 12px; }
+  .preset-btn { padding:6px 10px; border-radius:7px; border:1px solid var(--border); background:var(--bg); font:inherit; font-size:0.79rem; cursor:pointer; font-weight:600; }
+  .preset-btn.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .sliders { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin:10px 0 12px; padding:10px; background:var(--bg); border-radius:8px; font-size:0.75rem; }
+  .sliders input[type="range"] { width:100%; accent-color:var(--accent); }
+  .tier-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+  .tier-card { border:2px solid var(--border); border-radius:8px; padding:10px; cursor:pointer; text-align:left; background:#fff; font:inherit; }
+  .tier-card.selected { border-color:var(--accent); background:#FFF7ED; }
+  .tier-price { font-family:'Fraunces',serif; font-size:1.4rem; font-weight:800; }
+  .tier-desc { font-size:0.75rem; color:var(--muted); }
+  .btn-primary { width:100%; padding:13px 16px; border:none; border-radius:8px; background:var(--accent); color:#fff; font:inherit; font-weight:700; font-size:0.98rem; cursor:pointer; margin-top:12px; }
+  .btn-primary:hover { filter:brightness(1.06); }
+  .btn-secondary { padding:10px 13px; border:1px solid var(--ink); border-radius:8px; background:var(--ink); color:#fff; font:inherit; font-weight:600; cursor:pointer; white-space:nowrap; }
+  .btn-ghost { width:100%; padding:9px 12px; border:1px solid var(--border); border-radius:8px; background:transparent; color:var(--ink); font:inherit; font-weight:600; font-size:0.84rem; cursor:pointer; margin-top:8px; }
+  .mock-tabs { display:flex; gap:6px; margin-bottom:14px; flex-wrap:wrap; }
+  .mock-tab { padding:7px 12px; border-radius:7px; border:1px solid var(--border); background:var(--bg); font:inherit; font-size:0.82rem; font-weight:600; cursor:pointer; }
+  .mock-tab.active { background:var(--ink); color:#fff; }
+  .preview-stage { border-radius:10px; border:1px solid var(--border); overflow:hidden; min-height:430px; transition:background 0.2s,color 0.2s; }
+  .stage-inner { padding:32px 28px; }
+  .editable-hero { outline:none; border-bottom:1px dashed rgba(128,128,128,0.38); display:inline-block; }
+  .slop-banner { margin:8px 0 10px; padding:11px 13px; border-radius:8px; background:#18181B; color:#FAFAFA; font-size:0.85rem; }
+  .hidden { display:none !important; }
+  .swatch-row { display:flex; gap:8px; margin-top:14px; }
+  .swatch { width:26px; height:26px; border-radius:6px; border:1px solid rgba(0,0,0,0.2); }
+  .meta-line { font-family:'IBM Plex Mono',monospace; font-size:0.75rem; opacity:0.78; margin-top:12px; }
+  .poll-bar { margin-top:16px; padding:11px 13px; border-radius:8px; border:1px dashed var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.8rem; }
+  .poll-btn { padding:4px 9px; border-radius:999px; border:1px solid var(--border); background:#fff; cursor:pointer; font-size:0.76rem; font-family:inherit; }
+  .poll-btn:hover { background:var(--ink); color:#fff; }
+  pre.code-box { background:#0F172A; color:#E2E8F0; padding:14px; border-radius:8px; font-family:'IBM Plex Mono',monospace; font-size:0.77rem; overflow-x:auto; white-space:pre-wrap; }
+  .footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:0.8rem; color:var(--muted); }
+  .footer a { color:var(--muted); text-decoration:none; margin-right:14px; }
+  .footer a:hover { color:var(--ink); text-decoration:underline; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a href="./" class="logo">Anti-Slop Kit</a>
+  <div class="nav-tabs" id="angleTabs">
+    <button type="button" class="nav-tab active" data-angle="vibe">Vibe-Coder / SaaS</button>
+    <button type="button" class="nav-tab" data-angle="brand">Startup Wordmark</button>
+    <button type="button" class="nav-tab" data-angle="wedding">Wedding Suite</button>
+    <button type="button" class="nav-tab" data-angle="creator">POD &amp; Creator</button>
+    <a class="gh-link" href="https://github.com/buckrosen/antislop-kit" target="_blank">GitHub (8 Free Presets) ↗</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="badges">
+    <span class="pill pill-ofl">SIL OFL 1.1 Compliant + Commercial Assets</span>
+    <span class="pill pill-launch" id="launchPill">Early-Bird Launch: First 10 Kits at $5 (Regular $19)</span>
+    <span class="pill pill-live" id="enginePill">Connecting live compiler...</span>
+  </div>
+
+  <h1 id="heroTitle">Kill the Inter AI-Slop Look in 10 Seconds</h1>
+  <p class="sub" id="heroSub">Tune a real SIL OFL 1.1 variable display font live, scan your URL's AI-Slop Score, and export a self-hosted ZIP with compiled WOFF2/TTF + DESIGN.md + dual Tailwind v3/v4 OKLCH tokens + bespoke SVG wordmark.</p>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="row" id="scanRow">
+        <input id="scanUrl" type="text" placeholder="Optional: paste your live URL for AI-Slop Score (0–100)..."/>
+        <button id="scanBtn" type="button" class="btn-secondary">Scan URL</button>
+      </div>
+      <div id="slopBanner" class="slop-banner hidden"></div>
+
+      <label class="lbl" id="brandLbl" for="brandName">Brand / App Name</label>
+      <input id="brandName" type="text" value="VerveOps" maxlength="48"/>
+
+      <label class="lbl" for="vibeInput">Style / Aesthetic Prompt</label>
+      <input id="vibeInput" type="text" value="Swiss Editorial Fintech" maxlength="140"/>
+
+      <div class="presets" id="presetList"></div>
+
+      <div class="sliders">
+        <div><div>Weight: <strong id="wVal">750</strong></div><input id="wRange" type="range" min="350" max="900" step="10" value="750"/></div>
+        <div><div>Tracking: <strong id="tVal">-0.03em</strong></div><input id="tRange" type="range" min="-50" max="50" step="5" value="-30"/></div>
+        <div><div>Radius: <strong id="rVal">6px</strong></div><input id="rRange" type="range" min="0" max="24" step="2" value="6"/></div>
+      </div>
+
+      <div class="tier-row">
+        <button type="button" class="tier-card selected" data-tier="single">
+          <div class="tier-price" id="singlePrice">$5</div>
+          <div class="tier-desc"><strong>Complete Kit ZIP</strong><br/>Self-hosted + Commercial</div>
+        </button>
+        <button type="button" class="tier-card" data-tier="agency_5">
+          <div class="tier-price" id="agencyPrice">$29</div>
+          <div class="tier-desc"><strong>5-Kit Pro / API Key</strong><br/>Multi-project + Agent API</div>
+        </button>
+      </div>
+
+      <button id="checkoutBtn" type="button" class="btn-primary">Unlock Complete Self-Hosted ZIP ($5)</button>
+      <button id="secondaryBtn" type="button" class="btn-ghost">Copy 1-Line Live 24h Trial Script</button>
+      <div id="actionNote" class="meta-line"></div>
+    </section>
+
+    <section class="panel">
+      <div class="mock-tabs" id="mockTabs">
+        <button type="button" class="mock-tab active" data-mockup="after">After: Bespoke UI</button>
+        <button type="button" class="mock-tab" data-mockup="before">Before: Generic Inter</button>
+        <button type="button" class="mock-tab" data-mockup="wordmark">SVG Wordmark &amp; OG</button>
+        <button type="button" class="mock-tab" data-mockup="code">DESIGN.md + Files</button>
+      </div>
+      <div id="previewStage" class="preview-stage"></div>
+
+      <div class="poll-bar" id="exitPollBar">
+        <span><strong>1-tap feedback</strong> (trains this studio automatically):</span>
+        <div>
+          <button type="button" class="poll-btn" data-poll="too_expensive">Price</button>
+          <button type="button" class="poll-btn" data-poll="style_mismatch">More styles</button>
+          <button type="button" class="poll-btn" data-poll="licensing_question">Licensing</button>
+          <button type="button" class="poll-btn" data-poll="missing_format">Format</button>
+          <button type="button" class="poll-btn" data-poll="just_browsing">Exploring</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div>
+      <a href="https://github.com/buckrosen/antislop-kit/blob/main/LICENSE" target="_blank">MIT + SIL OFL 1.1 Provenance</a>
+      <a href="./llms.txt">llms.txt (AI Agent Spec)</a>
+      <a href="./tools/cursor-design-md-generator.html">DESIGN.md Generator</a>
+      <a href="./tools/inter-alternative-fintech.html">Inter Alternatives</a>
+      <a href="./tools/free-animated-wedding-save-the-date.html">Wedding Suites</a>
+    </div>
+    <div>Self-hosted ZIP · Zero lock-in · 100% refund on any build defect</div>
+  </footer>
+</main>
+
+<script>
+const PRESETS = {"obsidian terminal saas": {"master": "recursive", "axes": {"wght": 760, "CASL": 0.15, "MONO": 0.85, "slnt": -4}, "body_font": "Instrument Sans", "mono_font": "IBM Plex Mono", "bg_hex": "#0B0E11", "surface_hex": "#131920", "fg_hex": "#F1F5F9", "accent_hex": "#10B981", "muted_hex": "#94A3B8", "border_radius_px": 4, "letter_spacing_em": -0.03, "tagline": "Engineered signal. Zero generic defaults.", "master_info": {"display_label": "Recursive (Variable Linear/Casual Mono-Sans)", "google_family": "Recursive:CASL,CRSV,MONO,slnt,wght@0..1,0..1,0..1,-15..0,300..900", "css_name": "Recursive", "filename": "Recursive.ttf", "category": "monospace", "axes": {"wght": [300, 900], "CASL": [0, 1], "MONO": [0, 1], "slnt": [-15, 0]}, "copyright": "Copyright 2019 The Recursive Project Authors (Arrow Type)", "default_body": "Instrument Sans", "default_mono": "Recursive"}}, "swiss editorial fintech": {"master": "bricolage", "axes": {"wght": 750, "wdth": 92, "opsz": 72}, "body_font": "DM Sans", "mono_font": "IBM Plex Mono", "bg_hex": "#FAF8F5", "surface_hex": "#FFFFFF", "fg_hex": "#111827", "accent_hex": "#C2410C", "muted_hex": "#57534E", "border_radius_px": 6, "letter_spacing_em": -0.035, "tagline": "Precision capital infrastructure built with restraint.", "master_info": {"display_label": "Bricolage Grotesque (Expressive Neo-Grotesk)", "google_family": "Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800", "css_name": "Bricolage Grotesque", "filename": "BricolageGrotesque.ttf", "category": "sans-serif", "axes": {"wght": [300, 800], "wdth": [75, 100], "opsz": [12, 96]}, "copyright": "Copyright 2023 The Bricolage Grotesque Project Authors (Mathieu Triay)", "default_body": "DM Sans", "default_mono": "IBM Plex Mono"}}, "warm craft studio": {"master": "fraunces", "axes": {"wght": 700, "opsz": 96, "SOFT": 80, "WONK": 1}, "body_font": "Plus Jakarta Sans", "mono_font": "JetBrains Mono", "bg_hex": "#FBF7F0", "surface_hex": "#F3EBDD", "fg_hex": "#1E1915", "accent_hex": "#9A3412", "muted_hex": "#6B5E53", "border_radius_px": 14, "letter_spacing_em": -0.025, "tagline": "Human warmth in an era of synthetic interfaces.", "master_info": {"display_label": "Fraunces (Optical Soft Serif)", "google_family": "Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,300..900;1,9..144,0..100,0..1,400..800", "css_name": "Fraunces", "filename": "Fraunces.ttf", "category": "serif", "axes": {"wght": [300, 900], "opsz": [9, 144], "SOFT": [0, 100], "WONK": [0, 1]}, "copyright": "Copyright 2020 The Fraunces Project Authors (Undercase Type)", "default_body": "Plus Jakarta Sans", "default_mono": "JetBrains Mono"}}, "kinetic neo-brutalist ai": {"master": "syne", "axes": {"wght": 800}, "body_font": "Manrope", "mono_font": "Space Mono", "bg_hex": "#111111", "surface_hex": "#1C1C1C", "fg_hex": "#F7F7F2", "accent_hex": "#D9F99D", "muted_hex": "#A3A3A3", "border_radius_px": 2, "letter_spacing_em": -0.04, "tagline": "Unmistakable presence at machine speed.", "master_info": {"display_label": "Syne (Avant-Garde Wide Display)", "google_family": "Syne:wght@400..800", "css_name": "Syne", "filename": "Syne.ttf", "category": "sans-serif", "axes": {"wght": [400, 800]}, "copyright": "Copyright 2020 The Syne Project Authors (Bonjour Monde)", "default_body": "Manrope", "default_mono": "Space Mono"}}, "minimalist founder serif": {"master": "newsreader", "axes": {"wght": 620, "opsz": 64}, "body_font": "Source Sans 3", "mono_font": "IBM Plex Mono", "bg_hex": "#F8F7F4", "surface_hex": "#EFECE6", "fg_hex": "#18181B", "accent_hex": "#1D4ED8", "muted_hex": "#52525B", "border_radius_px": 8, "letter_spacing_em": -0.02, "tagline": "Built to look like a category leader on Day 1.", "master_info": {"display_label": "Newsreader (Editorial Luxury Serif)", "google_family": "Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..700", "css_name": "Newsreader", "filename": "Newsreader.ttf", "category": "serif", "axes": {"wght": [300, 800], "opsz": [6, 72]}, "copyright": "Copyright 2020 The Newsreader Project Authors (Production Type)", "default_body": "Source Sans 3", "default_mono": "IBM Plex Mono"}}, "bold yc wordmark": {"master": "archivo", "axes": {"wght": 850, "wdth": 88}, "body_font": "Work Sans", "mono_font": "Space Mono", "bg_hex": "#FFFFFF", "surface_hex": "#F4F4F5", "fg_hex": "#09090B", "accent_hex": "#EA580C", "muted_hex": "#52525B", "border_radius_px": 6, "letter_spacing_em": -0.03, "tagline": "Clear, heavy, impossible to forget.", "master_info": {"display_label": "Archivo (Bold Condensed Merch & Poster Sans)", "google_family": "Archivo:wdth,wght@62.5..125,400..900", "css_name": "Archivo", "filename": "Archivo.ttf", "category": "sans-serif", "axes": {"wght": [400, 900], "wdth": [62.5, 125]}, "copyright": "Copyright 2017 The Archivo Project Authors (Omnibus-Type)", "default_body": "Work Sans", "default_mono": "Space Mono"}}, "editorial luxury dtc": {"master": "cormorant", "axes": {"wght": 650}, "body_font": "Jost", "mono_font": "IBM Plex Mono", "bg_hex": "#F9F6F2", "surface_hex": "#EFE9E1", "fg_hex": "#1C1917", "accent_hex": "#7C2D12", "muted_hex": "#78716C", "border_radius_px": 2, "letter_spacing_em": 0.02, "tagline": "Quiet luxury engineered for modern commerce.", "master_info": {"display_label": "Cormorant Garamond (High-Contrast Wedding Serif)", "google_family": "Cormorant+Garamond:ital,wght@0,400..700;1,400..700", "css_name": "Cormorant Garamond", "filename": "CormorantGaramond.ttf", "category": "serif", "axes": {"wght": [400, 700]}, "copyright": "Copyright 2015 Christian Thalmann (Catharsis Fonts)", "default_body": "Jost", "default_mono": "IBM Plex Mono"}}, "playful indie hardware": {"master": "fraunces", "axes": {"wght": 780, "opsz": 72, "SOFT": 100, "WONK": 1}, "body_font": "DM Sans", "mono_font": "JetBrains Mono", "bg_hex": "#FFFDF7", "surface_hex": "#FEF3C7", "fg_hex": "#1F2937", "accent_hex": "#DC2626", "muted_hex": "#4B5563", "border_radius_px": 16, "letter_spacing_em": -0.02, "tagline": "Tactile, joyful, unmistakably yours.", "master_info": {"display_label": "Fraunces (Optical Soft Serif)", "google_family": "Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,300..900;1,9..144,0..100,0..1,400..800", "css_name": "Fraunces", "filename": "Fraunces.ttf", "category": "serif", "axes": {"wght": [300, 900], "opsz": [9, 144], "SOFT": [0, 100], "WONK": [0, 1]}, "copyright": "Copyright 2020 The Fraunces Project Authors (Undercase Type)", "default_body": "Plus Jakarta Sans", "default_mono": "JetBrains Mono"}}, "editorial black-tie gazette": {"master": "playfair", "axes": {"wght": 700, "opsz": 72}, "body_font": "Lora", "mono_font": "IBM Plex Mono", "bg_hex": "#FAF8F3", "surface_hex": "#F2EDE4", "fg_hex": "#181615", "accent_hex": "#6B4E3D", "muted_hex": "#5E564F", "border_radius_px": 0, "letter_spacing_em": 0.01, "tagline": "Together with their families, joyfully invite you.", "master_info": {"display_label": "Playfair Display (Classic Editorial & Invitation)", "google_family": "Playfair+Display:ital,opsz,wght@0,5..1200,400..900;1,5..1200,400..800", "css_name": "Playfair Display", "filename": "PlayfairDisplay.ttf", "category": "serif", "axes": {"wght": [400, 900], "opsz": [5, 120]}, "copyright": "Copyright 2017 The Playfair Display Project Authors (Claus Eggers Sorensen)", "default_body": "Lora", "default_mono": "IBM Plex Mono"}}, "botanical amalfi serif": {"master": "cormorant", "axes": {"wght": 600}, "body_font": "Jost", "mono_font": "IBM Plex Mono", "bg_hex": "#FBFBF7", "surface_hex": "#EEF2E6", "fg_hex": "#1F2B1E", "accent_hex": "#3F6212", "muted_hex": "#5C6B57", "border_radius_px": 4, "letter_spacing_em": 0.03, "tagline": "Sunlit elegance for an unforgettable weekend.", "master_info": {"display_label": "Cormorant Garamond (High-Contrast Wedding Serif)", "google_family": "Cormorant+Garamond:ital,wght@0,400..700;1,400..700", "css_name": "Cormorant Garamond", "filename": "CormorantGaramond.ttf", "category": "serif", "axes": {"wght": [400, 700]}, "copyright": "Copyright 2015 Christian Thalmann (Catharsis Fonts)", "default_body": "Jost", "default_mono": "IBM Plex Mono"}}, "modern minimalist arch": {"master": "newsreader", "axes": {"wght": 520, "opsz": 48}, "body_font": "DM Sans", "mono_font": "IBM Plex Mono", "bg_hex": "#FCFAF8", "surface_hex": "#F4EFEA", "fg_hex": "#1C1917", "accent_hex": "#854D0E", "muted_hex": "#78716C", "border_radius_px": 24, "letter_spacing_em": 0.015, "tagline": "Two names, one timeless evening.", "master_info": {"display_label": "Newsreader (Editorial Luxury Serif)", "google_family": "Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..700", "css_name": "Newsreader", "filename": "Newsreader.ttf", "category": "serif", "axes": {"wght": [300, 800], "opsz": [6, 72]}, "copyright": "Copyright 2020 The Newsreader Project Authors (Production Type)", "default_body": "Source Sans 3", "default_mono": "IBM Plex Mono"}}, "vintage heirloom script": {"master": "fraunces", "axes": {"wght": 580, "opsz": 96, "SOFT": 90, "WONK": 1}, "body_font": "Lora", "mono_font": "IBM Plex Mono", "bg_hex": "#FDF8F5", "surface_hex": "#F7ECE6", "fg_hex": "#2C1D1B", "accent_hex": "#881337", "muted_hex": "#7C6360", "border_radius_px": 8, "letter_spacing_em": 0.0, "tagline": "A timeless heirloom printed to treasure forever.", "master_info": {"display_label": "Fraunces (Optical Soft Serif)", "google_family": "Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,300..900;1,9..144,0..100,0..1,400..800", "css_name": "Fraunces", "filename": "Fraunces.ttf", "category": "serif", "axes": {"wght": [300, 900], "opsz": [9, 144], "SOFT": [0, 100], "WONK": [0, 1]}, "copyright": "Copyright 2020 The Fraunces Project Authors (Undercase Type)", "default_body": "Plus Jakarta Sans", "default_mono": "JetBrains Mono"}}, "70s retro coffee club": {"master": "fraunces", "axes": {"wght": 860, "opsz": 110, "SOFT": 100, "WONK": 1}, "body_font": "Work Sans", "mono_font": "Space Mono", "bg_hex": "#FDF6E9", "surface_hex": "#F5E4C3", "fg_hex": "#2B1B12", "accent_hex": "#C2410C", "muted_hex": "#7C5A43", "border_radius_px": 18, "letter_spacing_em": -0.03, "tagline": "Warm vintage punch engineered for shirts & stickers.", "master_info": {"display_label": "Fraunces (Optical Soft Serif)", "google_family": "Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,300..900;1,9..144,0..100,0..1,400..800", "css_name": "Fraunces", "filename": "Fraunces.ttf", "category": "serif", "axes": {"wght": [300, 900], "opsz": [9, 144], "SOFT": [0, 100], "WONK": [0, 1]}, "copyright": "Copyright 2020 The Fraunces Project Authors (Undercase Type)", "default_body": "Plus Jakarta Sans", "default_mono": "JetBrains Mono"}}, "high-ctr youtube punch": {"master": "archivo", "axes": {"wght": 900, "wdth": 78}, "body_font": "DM Sans", "mono_font": "Space Mono", "bg_hex": "#0F1014", "surface_hex": "#1B1D24", "fg_hex": "#FFFFFF", "accent_hex": "#FACC15", "muted_hex": "#A1A1AA", "border_radius_px": 6, "letter_spacing_em": -0.02, "tagline": "Readable at 120px on mobile feeds.", "master_info": {"display_label": "Archivo (Bold Condensed Merch & Poster Sans)", "google_family": "Archivo:wdth,wght@62.5..125,400..900", "css_name": "Archivo", "filename": "Archivo.ttf", "category": "sans-serif", "axes": {"wght": [400, 900], "wdth": [62.5, 125]}, "copyright": "Copyright 2017 The Archivo Project Authors (Omnibus-Type)", "default_body": "Work Sans", "default_mono": "Space Mono"}}, "varsity merch heavy": {"master": "archivo", "axes": {"wght": 880, "wdth": 112}, "body_font": "Manrope", "mono_font": "Space Mono", "bg_hex": "#F8FAFC", "surface_hex": "#E2E8F0", "fg_hex": "#0F172A", "accent_hex": "#B91C1C", "muted_hex": "#475569", "border_radius_px": 4, "letter_spacing_em": 0.01, "tagline": "Clean vinyl cuts and bold athletic presence.", "master_info": {"display_label": "Archivo (Bold Condensed Merch & Poster Sans)", "google_family": "Archivo:wdth,wght@62.5..125,400..900", "css_name": "Archivo", "filename": "Archivo.ttf", "category": "sans-serif", "axes": {"wght": [400, 900], "wdth": [62.5, 125]}, "copyright": "Copyright 2017 The Archivo Project Authors (Omnibus-Type)", "default_body": "Work Sans", "default_mono": "Space Mono"}}, "handcrafted sticker bold": {"master": "bricolage", "axes": {"wght": 800, "wdth": 100, "opsz": 72}, "body_font": "Plus Jakarta Sans", "mono_font": "Space Mono", "bg_hex": "#FFFBF5", "surface_hex": "#FDE68A", "fg_hex": "#1E1B4B", "accent_hex": "#0D9488", "muted_hex": "#475569", "border_radius_px": 20, "letter_spacing_em": -0.025, "tagline": "Crisp low-node vector curves built for Cricut & Canva.", "master_info": {"display_label": "Bricolage Grotesque (Expressive Neo-Grotesk)", "google_family": "Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800", "css_name": "Bricolage Grotesque", "filename": "BricolageGrotesque.ttf", "category": "sans-serif", "axes": {"wght": [300, 800], "wdth": [75, 100], "opsz": [12, 96]}, "copyright": "Copyright 2023 The Bricolage Grotesque Project Authors (Mathieu Triay)", "default_body": "DM Sans", "default_mono": "IBM Plex Mono"}}};
+const ANGLE_DEFAULTS = {
+  vibe: {
+    brand: "VerveOps",
+    presets: ["Swiss Editorial Fintech", "Obsidian Terminal SaaS", "Warm Craft Studio", "Kinetic Neo-Brutalist AI"],
+    h1: "Kill the Inter AI-Slop Look in 10 Seconds",
+    sub: "Tune a real SIL OFL 1.1 variable display font live, scan your URL's AI-Slop Score, and export a self-hosted ZIP with compiled WOFF2/TTF + DESIGN.md + dual Tailwind v3/v4 OKLCH tokens + bespoke SVG wordmark.",
+    lbl: "Brand / App Name",
+    sec: "Copy 1-Line Live 24h Trial Script"
+  },
+  brand: {
+    brand: "Kestrel",
+    presets: ["Bold YC Wordmark", "Minimalist Founder Serif", "Editorial Luxury DTC", "Playful Indie Hardware"],
+    h1: "Launch-Night Micro-Brand Kit in 10 Seconds",
+    sub: "Enter your brand name. Compile a bespoke SVG wordmark, favicon, OG social card, and custom-instantiated display webfont ready for launch.",
+    lbl: "Startup / Brand Name",
+    sec: "Copy 1-Line Live 24h Trial Script"
+  },
+  wedding: {
+    brand: "Clara & Julian",
+    presets: ["Editorial Black-Tie Gazette", "Botanical Amalfi Serif", "Modern Minimalist Arch", "Vintage Heirloom Script"],
+    h1: "Zero-Edit Bespoke Wedding Suite + Free Animated Evite",
+    sub: "Type your names once. Download a free animated Save-the-Date video or unlock 300-DPI 0.25-inch bleed print PDFs, Wedding Gazette, interlocking SVG monogram & custom font.",
+    lbl: "Couple Names",
+    sec: "Download Free Animated Save-the-Date MP4"
+  },
+  creator: {
+    brand: "Sunday Roast Club",
+    presets: ["70s Retro Coffee Club", "High-CTR YouTube Punch", "Varsity Merch Heavy", "Handcrafted Sticker Bold"],
+    h1: "POD-Safe Signature Font + 12 Cut-Ready SVG Badges",
+    sub: "Generate a commercial-safe display font for YouTube thumbnails, Canva & Cricut — bundled with 12 low-node vector badges and a buyer-hashed POD License PDF.",
+    lbl: "Channel / Merch Brand",
+    sec: "Copy 1-Line Live 24h Trial Script"
+  }
+};
+
+const PAGE_T0 = performance.now();
+const qs = new URLSearchParams(location.search);
+let API_BASE = "";
+let state = {
+  angle: ["vibe","brand","wedding","creator"].includes(qs.get("angle")) ? qs.get("angle") : "vibe",
+  genomeId: "gh_static",
+  sessionId: "gh_" + Math.random().toString(36).slice(2, 12),
+  singleCents: 500,
+  agencyCents: 2900,
+  selectedTier: "single",
+  activeMockup: "after",
+  mockupEnteredAt: performance.now(),
+  recipe: null,
+  compiled: null,
+  firstActed: false
+};
+
+function track(eventType, extra = {}) {
+  if (!API_BASE) return;
+  const payload = {
+    session_id: state.sessionId, angle: state.angle, genome_id: state.genomeId,
+    event_type: eventType, elapsed_ms: Math.round(performance.now() - PAGE_T0),
+    dwell_ms: extra.dwell_ms || 0, element_id: extra.element_id || "",
+    numeric_value: extra.numeric_value || 0, tag: extra.tag || ""
+  };
+  fetch(API_BASE + "/api/telemetry", {
+    method: "POST", headers: {"Content-Type":"application/json"},
+    body: JSON.stringify(payload), keepalive: true
+  }).catch(()=>{});
+}
+
+function markFirst(el, tag) {
+  if (!state.firstActed) {
+    state.firstActed = true;
+    track("first_interaction", { element_id: el, tag: tag || el });
+  }
+}
+
+function currentRecipeLocal() {
+  const vibe = (document.getElementById("vibeInput").value || "Swiss Editorial Fintech").trim();
+  const base = PRESETS[vibe.toLowerCase()] || PRESETS[ANGLE_DEFAULTS[state.angle].presets[0].toLowerCase()];
+  const w = Number(document.getElementById("wRange").value);
+  const tr = Number(document.getElementById("tRange").value) / 1000;
+  const rad = Number(document.getElementById("rRange").value);
+  const rec = JSON.parse(JSON.stringify(base));
+  rec.brand_name = (document.getElementById("brandName").value || ANGLE_DEFAULTS[state.angle].brand).trim();
+  rec.vibe = vibe;
+  rec.axes.wght = w;
+  rec.letter_spacing_em = tr;
+  rec.border_radius_px = rad;
+  return rec;
+}
+
+function renderStage() {
+  const r = state.recipe || currentRecipeLocal();
+  const stage = document.getElementById("previewStage");
+  const fam = `'${r.master_info.css_name}', ${r.master_info.category}`;
+  const fvs = Object.entries(r.axes || {}).map(([k,v]) => `"${k}" ${v}`).join(", ");
+  const swatches = [r.bg_hex, r.surface_hex, r.fg_hex, r.accent_hex, r.muted_hex]
+    .map(c => `<div class="swatch" title="${c}" style="background:${c}"></div>`).join("");
+
+  if (state.activeMockup === "before") {
+    stage.style.background = "#FFFFFF"; stage.style.color = "#111827";
+    stage.innerHTML = `<div class="stage-inner" style="font-family:Inter,system-ui,sans-serif;">
+      <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:#EEF2FF;color:#4F46E5;font-size:0.75rem;font-weight:700;">BEFORE · GENERIC AI-SLOP DEFAULT</span>
+      <h2 style="font-size:2.4rem;font-weight:700;margin:16px 0 10px;background:linear-gradient(90deg,#4F46E5,#9333EA);-webkit-background-clip:text;color:transparent;">Supercharge ${r.brand_name}</h2>
+      <p style="color:#6B7280;max-width:460px;">Identical to thousands of stock Inter + indigo-gradient apps shipped by coding agents.</p>
+      <span style="display:inline-block;margin-top:10px;padding:10px 18px;border-radius:10px;background:#4F46E5;color:#fff;font-weight:600;">Get Started</span>
+    </div>`;
+    return;
+  }
+  if (state.activeMockup === "wordmark") {
+    stage.style.background = r.bg_hex; stage.style.color = r.fg_hex;
+    const initials = r.brand_name.split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase() || "A";
+    stage.innerHTML = `<div class="stage-inner">
+      <div style="font-size:0.76rem;text-transform:uppercase;letter-spacing:0.08em;color:${r.muted_hex};margin-bottom:14px;">INCLUDED BESPOKE SVG WORDMARK + APP ICON</div>
+      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:24px;border-radius:${r.border_radius_px}px;background:${r.surface_hex};border:1px solid rgba(128,128,128,0.18);">
+        <div style="width:68px;height:68px;border-radius:${Math.min(20, r.border_radius_px+6)}px;background:${r.fg_hex};color:${r.bg_hex};display:flex;align-items:center;justify-content:center;font-family:${fam};font-size:1.9rem;font-weight:800;position:relative;">${initials}<span style="position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:99px;background:${r.accent_hex};"></span></div>
+        <div style="font-family:${fam};font-variation-settings:${fvs};font-size:2.6rem;font-weight:${r.axes.wght};letter-spacing:${r.letter_spacing_em}em;">${r.brand_name}</div>
+      </div>
+      <div class="swatch-row">${swatches}</div>
+      <div class="meta-line">Exported as crisp standalone wordmark.svg + favicon.svg + 1200×630 og-card.svg</div>
+    </div>`;
+    return;
+  }
+  if (state.activeMockup === "code") {
+    stage.style.background = "#0F172A"; stage.style.color = "#E2E8F0";
+    stage.innerHTML = `<div class="stage-inner"><pre class="code-box"># DESIGN.md — ${r.brand_name}
+Display Master: ${r.master_info.display_label} (SIL OFL 1.1)
+Instantiated:   display.woff2 + display.ttf (Reserved Font Names stripped)
+Axes:           ${fvs}
+Body / Mono:    ${r.body_font} / ${r.mono_font}
+Palette:        ${r.bg_hex} | ${r.surface_hex} | ${r.fg_hex} | ${r.accent_hex}
+ZIP Contents:   display.woff2, display.ttf, OFL.txt, LICENSE-SUMMARY.txt,
+                DESIGN.md, cursor-design-system.mdc, AGENT-INSTALL-PROMPT.txt,
+                tokens.css, tailwind.v3.config.js, tailwind.v4.theme.css,
+                wordmark.svg, favicon.svg, surface-bg.svg, og-card.svg</pre></div>`;
+    return;
+  }
+  stage.style.background = r.bg_hex; stage.style.color = r.fg_hex;
+  stage.innerHTML = `<div class="stage-inner">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+      <span style="font-family:${fam};font-weight:800;font-size:1.1rem;">● ${r.brand_name}</span>
+      <span style="font-size:0.75rem;padding:4px 10px;border-radius:999px;background:${r.surface_hex};color:${r.accent_hex};font-weight:700;">${r.master_info.display_label}</span>
+    </div>
+    <h2 contenteditable="true" id="liveHeroEdit" class="editable-hero" style="font-family:${fam};font-variation-settings:${fvs};font-size:clamp(2rem,4vw,3.15rem);line-height:1.03;letter-spacing:${r.letter_spacing_em}em;margin:0 0 14px;">${r.brand_name} — ${r.tagline}</h2>
+    <p style="font-family:'${r.body_font}',sans-serif;color:${r.muted_hex};max-width:520px;margin:0 0 18px;">Click the headline above to test your own copy live, or drag the sliders on the left. Paired with <strong>${r.body_font}</strong> &amp; <strong>${r.mono_font}</strong>.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <span style="padding:10px 18px;border-radius:${r.border_radius_px}px;background:${r.accent_hex};color:${r.bg_hex};font-weight:700;font-size:0.9rem;">Primary Action</span>
+      <span style="padding:10px 18px;border-radius:${r.border_radius_px}px;background:${r.surface_hex};color:${r.fg_hex};border:1px solid rgba(128,128,128,0.22);font-weight:600;font-size:0.9rem;">Elevated Surface</span>
+    </div>
+    <div class="swatch-row">${swatches}</div>
+    <div class="meta-line">Variable Axes: ${fvs} · Radius: ${r.border_radius_px}px</div>
+  </div>`;
+  const ed = document.getElementById("liveHeroEdit");
+  if (ed) ed.addEventListener("input", () => { markFirst("liveHeroEdit","edit"); track("live_edit_burst", { tag: state.activeMockup }); });
+}
+
+function applyAngle(angle, presetOverride = "", brandOverride = "") {
+  state.angle = angle;
+  const d = ANGLE_DEFAULTS[angle];
+  document.querySelectorAll("#angleTabs .nav-tab").forEach(t => t.classList.toggle("active", t.dataset.angle === angle));
+  document.getElementById("heroTitle").textContent = d.h1;
+  document.getElementById("heroSub").textContent = d.sub;
+  document.getElementById("brandLbl").textContent = d.lbl;
+  document.getElementById("secondaryBtn").textContent = d.sec;
+  document.getElementById("scanRow").classList.toggle("hidden", angle !== "vibe");
+  document.getElementById("brandName").value = brandOverride || d.brand;
+  const firstPreset = presetOverride || d.presets[0];
+  document.getElementById("vibeInput").value = firstPreset;
+
+  const list = document.getElementById("presetList");
+  list.innerHTML = d.presets.map((p,i) => `<button type="button" class="preset-btn ${p===firstPreset?'active':''}" data-preset="${p}">${p}</button>`).join("");
+  list.querySelectorAll(".preset-btn").forEach(btn => btn.addEventListener("click", () => {
+    markFirst("preset_btn", btn.dataset.preset);
+    list.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("vibeInput").value = btn.dataset.preset;
+    const p = PRESETS[btn.dataset.preset.toLowerCase()];
+    if (p) {
+      document.getElementById("wRange").value = p.axes.wght || 700;
+      document.getElementById("wVal").textContent = p.axes.wght || 700;
+      document.getElementById("tRange").value = Math.round((p.letter_spacing_em || -0.02) * 1000);
+      document.getElementById("tVal").textContent = (p.letter_spacing_em || -0.02) + "em";
+      document.getElementById("rRange").value = p.border_radius_px ?? 8;
+      document.getElementById("rVal").textContent = (p.border_radius_px ?? 8) + "px";
+    }
+    state.recipe = currentRecipeLocal();
+    renderStage();
+    track("preset_clicked", { tag: btn.dataset.preset });
+  }));
+
+  state.recipe = currentRecipeLocal();
+  renderStage();
+}
+
+function updatePriceUI() {
+  document.getElementById("singlePrice").textContent = "$" + Math.round(state.singleCents / 100);
+  document.getElementById("agencyPrice").textContent = "$" + Math.round(state.agencyCents / 100);
+  const cents = state.selectedTier === "agency_5" ? state.agencyCents : state.singleCents;
+  document.getElementById("checkoutBtn").textContent =
+    (state.selectedTier === "agency_5" ? "Unlock 5-Kit Pro / API Key" : "Unlock Complete Self-Hosted ZIP") + ` ($${Math.round(cents/100)})`;
+}
+
+async function compileLive() {
+  if (!API_BASE) return null;
+  const r = currentRecipeLocal();
+  const res = await fetch(API_BASE + "/api/compile-preview", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({
+      session_id: state.sessionId,
+      angle: state.angle,
+      genome_id: state.genomeId,
+      brand_name: r.brand_name,
+      vibe: r.vibe,
+      overrides: { wght: r.axes.wght, letter_spacing_em: r.letter_spacing_em, border_radius_px: r.border_radius_px }
+    })
+  });
+  const d = await res.json();
+  if (d.ok) {
+    state.compiled = d;
+    state.recipe = d.recipe;
+    renderStage();
+    track("preview_rendered", { numeric_value: d.qa_report?.compile_ms || 0, tag: d.recipe_source || "live" });
+  }
+  return d;
+}
+
+// Bind controls
+document.querySelectorAll("#angleTabs .nav-tab").forEach(btn => btn.addEventListener("click", () => {
+  markFirst("angle_tab", btn.dataset.angle);
+  applyAngle(btn.dataset.angle);
+  bootstrapBackend(btn.dataset.angle);
+}));
+
+["wRange","tRange","rRange"].forEach(id => {
+  document.getElementById(id).addEventListener("input", () => {
+    markFirst(id, "slider");
+    document.getElementById("wVal").textContent = document.getElementById("wRange").value;
+    document.getElementById("tVal").textContent = (Number(document.getElementById("tRange").value)/1000).toFixed(3) + "em";
+    document.getElementById("rVal").textContent = document.getElementById("rRange").value + "px";
+    state.recipe = currentRecipeLocal();
+    renderStage();
+    track("live_edit_burst", { element_id: id, tag: "axis_slider" });
+  });
+});
+
+document.getElementById("brandName").addEventListener("input", () => {
+  markFirst("brandName", "brand_edit");
+  state.recipe = currentRecipeLocal();
+  renderStage();
+});
+
+document.querySelectorAll("#mockTabs .mock-tab").forEach(tab => tab.addEventListener("click", () => {
+  const now = performance.now();
+  track("mockup_switched", { dwell_ms: Math.round(now - state.mockupEnteredAt), tag: tab.dataset.mockup });
+  state.activeMockup = tab.dataset.mockup;
+  state.mockupEnteredAt = now;
+  document.querySelectorAll("#mockTabs .mock-tab").forEach(t => t.classList.remove("active"));
+  tab.classList.add("active");
+  renderStage();
+}));
+
+document.querySelectorAll(".tier-card").forEach(card => {
+  card.addEventListener("mouseenter", () => track("price_tier_hovered", { tag: card.dataset.tier }));
+  card.addEventListener("click", () => {
+    state.selectedTier = card.dataset.tier;
+    document.querySelectorAll(".tier-card").forEach(c => c.classList.remove("selected"));
+    card.classList.add("selected");
+    updatePriceUI();
+    track("price_tier_selected", { tag: state.selectedTier });
+  });
+});
+
+document.getElementById("scanBtn").addEventListener("click", async () => {
+  const url = document.getElementById("scanUrl").value.trim();
+  if (!url || !API_BASE) return;
+  markFirst("scanBtn", "url_scan");
+  track("url_scanned", { tag: "url_audit" });
+  const b = document.getElementById("slopBanner");
+  b.classList.remove("hidden"); b.textContent = "Scanning public typography & palette tokens...";
+  try {
+    const res = await fetch(API_BASE + "/api/scan-slop", {
+      method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ url })
+    });
+    const d = await res.json();
+    if (!d.ok) { b.textContent = d.error || "Unable to scan URL"; return; }
+    document.getElementById("brandName").value = d.detected_title || d.domain;
+    b.innerHTML = `<strong>AI-Slop Score: ${d.slop_score}/100</strong> → Projected after kit: <strong>${d.projected_after_score}/100</strong><br/>` +
+      (d.signals||[]).map(s => `• ${s.label}`).join("<br/>");
+    state.recipe = currentRecipeLocal(); renderStage();
+  } catch (e) { b.textContent = "Live scanner reconnecting — try again in a moment."; }
+});
+
+document.getElementById("checkoutBtn").addEventListener("click", async () => {
+  const note = document.getElementById("actionNote");
+  if (!API_BASE) { note.textContent = "Compiler offline right now — free MIT presets remain available on GitHub."; return; }
+  note.textContent = "Compiling real SIL OFL 1.1 WOFF2/TTF bundle & opening secure Stripe Checkout...";
+  track("checkout_started", { tag: state.selectedTier });
+  try {
+    const comp = await compileLive();
+    if (!comp || !comp.ok) { note.textContent = "Compile error — please retry."; return; }
+    const res = await fetch(API_BASE + "/api/checkout", {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({ session_id: state.sessionId, kit_id: comp.kit_id, tier: state.selectedTier, referrer_kit_slug: qs.get("ref") || "" })
+    });
+    const chk = await res.json();
+    if (chk.checkout_url) { window.location.href = chk.checkout_url; }
+    else { note.textContent = chk.error || "Checkout unavailable"; }
+  } catch (e) { note.textContent = "Connection hiccup — please retry in a few seconds."; }
+});
+
+document.getElementById("secondaryBtn").addEventListener("click", async () => {
+  const note = document.getElementById("actionNote");
+  if (!API_BASE) return;
+  note.textContent = "Compiling preview artifact...";
+  const comp = await compileLive();
+  if (!comp || !comp.ok) return;
+  if (state.angle === "wedding" && comp.mp4_url) {
+    track("free_artifact_downloaded", { tag: "wedding_mp4" });
+    window.open(API_BASE + comp.mp4_url, "_blank");
+    note.textContent = "Opened your free animated Save-the-Date MP4!";
+  } else {
+    const tag = `<script defer src="${comp.trial_script_url}"></scr` + `ipt>`;
+    navigator.clipboard?.writeText(tag).catch(()=>{});
+    track("trial_snippet_copied", { tag: comp.recipe.master });
+    note.textContent = "Copied 1-line 24h trial script! Paste in <head> of Lovable, Bolt, v0, or Next.js.";
+  }
+});
+
+document.querySelectorAll(".poll-btn").forEach(btn => btn.addEventListener("click", () => {
+  track("exit_poll_submitted", { tag: btn.dataset.poll });
+  document.getElementById("exitPollBar").innerHTML = "<span>Thanks — behavioral signal logged.</span>";
+}));
+
+async function bootstrapBackend(explicitAngle = "") {
+  try {
+    const cfgRes = await fetch("./api-origin.json?_=" + Date.now());
+    const cfg = await cfgRes.json();
+    if (!cfg.api_base) return;
+    API_BASE = cfg.api_base.replace(/\/$/, "");
+    const bUrl = API_BASE + "/api/bootstrap?src=gh_pages" + (explicitAngle ? "&angle=" + explicitAngle : (qs.get("angle") ? "&angle=" + qs.get("angle") : "")) + (qs.get("ref") ? "&ref=" + encodeURIComponent(qs.get("ref")) : "");
+    const bRes = await fetch(bUrl);
+    const b = await bRes.json();
+    if (b.ok) {
+      state.genomeId = b.genome_id;
+      state.sessionId = b.session_id;
+      state.singleCents = b.pricing.price_cents;
+      state.agencyCents = b.agency_pricing.price_cents;
+      if (!explicitAngle && !qs.get("angle")) applyAngle(b.angle);
+      if (b.launch_remaining > 0) {
+        document.getElementById("launchPill").textContent = `Early-Bird Launch: ${b.launch_remaining} of first 10 kits left at $${Math.round(state.singleCents/100)} (Regular $${Math.round(b.pricing.base_price_cents/100)})`;
+      } else {
+        document.getElementById("launchPill").textContent = `Standard Commercial Kit: $${Math.round(state.singleCents/100)}`;
+      }
+      document.getElementById("enginePill").textContent = "Live SIL OFL 1.1 Compiler Online";
+      updatePriceUI();
+      track("page_load", { tag: state.angle });
+    }
+  } catch (e) {
+    document.getElementById("enginePill").textContent = "Preview Mode (Free GitHub Presets Available)";
+  }
+}
+
+applyAngle(state.angle, qs.get("preset") || "", qs.get("brand") || "");
+updatePriceUI();
+bootstrapBackend();
+</script>
+</body>
+</html>

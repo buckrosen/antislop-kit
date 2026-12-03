@@ -1,0 +1,10 @@
+---
+description: Enforce Editorial Black-Tie Gazette bespoke visual design system (no Inter/generic defaults)
+globs: **/*.{tsx,jsx,css,html,vue,svelte}
+alwaysApply: true
+---
+
+Always import `tokens.css` and follow `DESIGN.md` for `Editorial Black-Tie Gazette`.
+- Display headings: `font-display` (Editorial Display), tracking `0.01em`.
+- Palette: canvas `#FAF8F3`, surface `#F2EDE4`, ink `#181615`, accent `#6B4E3D`.
+- Never introduce default Inter, Roboto, or generic indigo gradients.

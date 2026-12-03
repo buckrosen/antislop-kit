@@ -1,0 +1,15 @@
+/* Tailwind CSS v4 @theme block */
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --font-display: "Fraunces", "70s Display", serif;
+  --font-sans: "Work Sans", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --color-canvas: oklch(0.975 0.019 83.1);
+  --color-surface: oklch(0.924 0.047 83.9);
+  --color-ink: oklch(0.240 0.030 50.2);
+  --color-accent: oklch(0.553 0.174 38.4);
+  --color-muted: oklch(0.497 0.057 55.1);
+  --radius-brand: 18px;
+}

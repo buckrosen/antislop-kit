@@ -1,0 +1,10 @@
+---
+description: Enforce 70s Retro Coffee Club bespoke visual design system (no Inter/generic defaults)
+globs: **/*.{tsx,jsx,css,html,vue,svelte}
+alwaysApply: true
+---
+
+Always import `tokens.css` and follow `DESIGN.md` for `70s Retro Coffee Club`.
+- Display headings: `font-display` (70s Display), tracking `-0.03em`.
+- Palette: canvas `#FDF6E9`, surface `#F5E4C3`, ink `#2B1B12`, accent `#C2410C`.
+- Never introduce default Inter, Roboto, or generic indigo gradients.

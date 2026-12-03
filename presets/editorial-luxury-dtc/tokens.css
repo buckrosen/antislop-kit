@@ -1,0 +1,38 @@
+/* Identity & Type Tokens compiled by Foundry Engine (https://reasons-necklace-hear-birthday.trycloudflare.com/remix/editorial-luxury-dtc)
+ * Display Master: Cormorant Garamond (High-Contrast Wedding Serif) (SIL OFL 1.1) | Custom Family: Editorial Display
+ */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=Jost:wght@400;500;600&display=swap');
+
+:root {
+  --font-display: 'Cormorant Garamond', 'Editorial Display', serif;
+  --font-body: 'Jost', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-display-weight: 650;
+  --font-display-tracking: 0.02em;
+  --font-display-variations: "wght" 650;
+
+  --color-bg: oklch(0.974 0.006 75.4);
+  --color-surface: oklch(0.937 0.013 75.4);
+  --color-fg: oklch(0.216 0.006 56.0);
+  --color-accent: oklch(0.408 0.116 38.2);
+  --color-muted: oklch(0.553 0.012 58.1);
+  --radius-base: 2px;
+
+  --text-hero: clamp(2.5rem, 5.5vw, 4.75rem);
+  --text-h2: clamp(1.75rem, 3.2vw, 2.75rem);
+  --text-body: clamp(1rem, 1.1vw, 1.125rem);
+}
+
+h1, h2, .font-display {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-variation-settings: var(--font-display-variations);
+  letter-spacing: var(--font-display-tracking);
+  line-height: 1.05;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-fg);
+}

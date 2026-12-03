@@ -1,0 +1,10 @@
+---
+description: Enforce Obsidian Terminal SaaS bespoke visual design system (no Inter/generic defaults)
+globs: **/*.{tsx,jsx,css,html,vue,svelte}
+alwaysApply: true
+---
+
+Always import `tokens.css` and follow `DESIGN.md` for `Obsidian Terminal SaaS`.
+- Display headings: `font-display` (Obsidian Display), tracking `-0.03em`.
+- Palette: canvas `#0B0E11`, surface `#131920`, ink `#F1F5F9`, accent `#10B981`.
+- Never introduce default Inter, Roboto, or generic indigo gradients.

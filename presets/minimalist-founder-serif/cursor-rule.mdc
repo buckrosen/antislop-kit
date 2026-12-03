@@ -1,0 +1,10 @@
+---
+description: Enforce Minimalist Founder Serif bespoke visual design system (no Inter/generic defaults)
+globs: **/*.{tsx,jsx,css,html,vue,svelte}
+alwaysApply: true
+---
+
+Always import `tokens.css` and follow `DESIGN.md` for `Minimalist Founder Serif`.
+- Display headings: `font-display` (Minimalist Display), tracking `-0.02em`.
+- Palette: canvas `#F8F7F4`, surface `#EFECE6`, ink `#18181B`, accent `#1D4ED8`.
+- Never introduce default Inter, Roboto, or generic indigo gradients.

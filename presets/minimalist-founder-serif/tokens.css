@@ -1,0 +1,38 @@
+/* Identity & Type Tokens compiled by Foundry Engine (https://reasons-necklace-hear-birthday.trycloudflare.com/remix/minimalist-founder-serif)
+ * Display Master: Newsreader (Editorial Luxury Serif) (SIL OFL 1.1) | Custom Family: Minimalist Display
+ */
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..700&family=Source+Sans+3:wght@400;500;600&display=swap');
+
+:root {
+  --font-display: 'Newsreader', 'Minimalist Display', serif;
+  --font-body: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-display-weight: 620;
+  --font-display-tracking: -0.02em;
+  --font-display-variations: "wght" 620, "opsz" 64;
+
+  --color-bg: oklch(0.976 0.004 91.4);
+  --color-surface: oklch(0.944 0.009 84.6);
+  --color-fg: oklch(0.210 0.006 285.9);
+  --color-accent: oklch(0.488 0.217 264.4);
+  --color-muted: oklch(0.442 0.015 285.8);
+  --radius-base: 8px;
+
+  --text-hero: clamp(2.5rem, 5.5vw, 4.75rem);
+  --text-h2: clamp(1.75rem, 3.2vw, 2.75rem);
+  --text-body: clamp(1rem, 1.1vw, 1.125rem);
+}
+
+h1, h2, .font-display {
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-variation-settings: var(--font-display-variations);
+  letter-spacing: var(--font-display-tracking);
+  line-height: 1.05;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-fg);
+}

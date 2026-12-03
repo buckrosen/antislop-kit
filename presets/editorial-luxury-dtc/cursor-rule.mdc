@@ -1,0 +1,10 @@
+---
+description: Enforce Editorial Luxury DTC bespoke visual design system (no Inter/generic defaults)
+globs: **/*.{tsx,jsx,css,html,vue,svelte}
+alwaysApply: true
+---
+
+Always import `tokens.css` and follow `DESIGN.md` for `Editorial Luxury DTC`.
+- Display headings: `font-display` (Editorial Display), tracking `0.02em`.
+- Palette: canvas `#F9F6F2`, surface `#EFE9E1`, ink `#1C1917`, accent `#7C2D12`.
+- Never introduce default Inter, Roboto, or generic indigo gradients.
